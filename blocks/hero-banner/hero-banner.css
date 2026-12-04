@@ -505,8 +505,7 @@ main .hero-banner.image-cta a.button:focus-visible {
 }
 
 /* author line: the trailing paragraph after the quote */
-.hero-banner.quote .hero-banner-content > p:not(:first-child):last-child,
-.hero-banner.quote .hero-banner-content > .prosemirror-editor:not(:first-child):last-child p {
+.hero-banner.quote .hero-banner-content p.hero-banner-quote-author {
   margin-top: 15px;
   font-size: 18px;
   line-height: 1.33;
@@ -549,8 +548,7 @@ main .hero-banner.image-cta a.button:focus-visible {
     font-size: 40px;
   }
 
-  .hero-banner.quote .hero-banner-content > p:not(:first-child):last-child,
-  .hero-banner.quote .hero-banner-content > .prosemirror-editor:not(:first-child):last-child p {
+  .hero-banner.quote .hero-banner-content p.hero-banner-quote-author {
     margin-top: 35px;
   }
 }

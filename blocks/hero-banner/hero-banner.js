@@ -127,6 +127,12 @@ export default function decorate(block) {
     a.className = 'button';
   });
 
+  // quote look: the trailing paragraph after the quote is the author line
+  if (block.classList.contains('quote')) {
+    const paras = [...content.querySelectorAll('p')];
+    if (paras.length > 1) paras[paras.length - 1].classList.add('hero-banner-quote-author');
+  }
+
   if (!media.children.length) block.classList.add('no-image');
 
   media.querySelectorAll('picture > img').forEach((img) => {
