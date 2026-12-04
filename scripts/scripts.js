@@ -173,6 +173,13 @@ function decorateSectionMetadata(main) {
       if (emptyWrapper) wrapper.remove();
     });
   });
+  // On Edge Delivery the page Metadata block is lifted into <head>, which leaves its section
+  // empty; drop empty sections so their padding doesn't add a blank band above the footer.
+  const sections = [...main.querySelectorAll(':scope > div.section')];
+  sections.forEach((section) => {
+    const empty = !section.children.length && !section.textContent.trim();
+    if (empty && sections.length > 1) section.remove();
+  });
 }
 
 /**

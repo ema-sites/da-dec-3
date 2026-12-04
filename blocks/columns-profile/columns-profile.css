@@ -629,6 +629,11 @@ main .columns-profile.services .columns-profile-intro .columns-profile-desc {
   padding-top: 20px;
 }
 
+/* standards mode: keep the CTA line box at the link height (no 20px strut) */
+.columns-profile.services .columns-profile-card-body .columns-profile-card-cta {
+  line-height: 14px;
+}
+
 main .columns-profile.services .columns-profile-card-cta a:any-link {
   padding: 0;
   background-color: transparent;
