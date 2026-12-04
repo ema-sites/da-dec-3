@@ -1,0 +1,119 @@
+.embed-video {
+  width: 100%;
+  margin: 0;
+}
+
+/* several video cells in one block: stacked on mobile, pairs from 900px */
+.embed-video .embed-video-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 25px;
+}
+
+@media (width >= 900px) {
+  .embed-video .embed-video-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 100px;
+  }
+}
+
+.embed-video .embed-video-title {
+  margin-top: 0;
+}
+
+.embed-video .embed-video-stage,
+.embed-video .embed-video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.embed-video .embed-video-frame iframe,
+.embed-video .embed-video-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.embed-video .embed-video-placeholder {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.embed-video .embed-video-placeholder picture,
+.embed-video .embed-video-placeholder img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.embed-video .embed-video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 68px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: rgb(0 0 0 / 70%);
+  transform: translate(-50%, -50%);
+}
+
+.embed-video .embed-video-play::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-left: 16px solid #fff;
+  transform: translate(-40%, -50%);
+}
+
+/* option experience: full-bleed interactive embed (Ceros / Framer) */
+main > .section > .embed-video-wrapper:has(.embed-video.experience) {
+  max-width: none;
+  padding: 0;
+}
+
+/* source experience container keeps the page text colour, not the dark section's white */
+.embed-video.experience {
+  color: #000;
+}
+
+.embed-video.experience .embed-video-experience {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - var(--nav-height));
+  margin: 0;
+  overflow: hidden;
+}
+
+/* height = width / aspect ratio; padding-bottom is set inline from the authored ratio */
+.embed-video.experience .embed-video-experience-ratio {
+  height: 0;
+}
+
+.embed-video.experience .embed-video-experience iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}

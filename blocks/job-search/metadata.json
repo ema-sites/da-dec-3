@@ -1,0 +1,40 @@
+{
+  "variantName": "job-search",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "field + text + button",
+    "purpose": "careers job search bar with keyword input and filter dropdowns"
+  },
+  "contentPattern": {
+    "structure": "Key/value rows: Placeholder | Enter keyword or job ID (adds keyword input); <Filter name> | list of options, first is the \"all\" option (adds a dropdown, param = filter name); Button | Search ; Action | results URL (optional). Without Placeholder and Button only the dropdowns render and apply on change"
+  },
+  "options": [
+    {
+      "class": "sidebar",
+      "label": "Sidebar"
+    }
+  ],
+  "memberVariantIds": [
+    "v_78d9af7ff2d7",
+    "v_931da2df3058"
+  ],
+  "usage": "Careers job search page (keyword + location; department dropdown).",
+  "reuseGuidance": "Submits GET with q and one param per filter to Action or the current page.",
+  "variants": [
+    {
+      "variantId": "v_78d9af7ff2d7",
+      "option": null,
+      "description": "field + text + button"
+    },
+    {
+      "variantId": "v_931da2df3058",
+      "option": null,
+      "description": "text"
+    }
+  ]
+}

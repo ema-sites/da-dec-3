@@ -1,0 +1,176 @@
+.video-player {
+  position: relative;
+  overflow: hidden;
+}
+
+.video-player .video-player-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.video-player .video-player-media video,
+.video-player .video-player-media iframe,
+.video-player .video-player-placeholder,
+.video-player .video-player-placeholder picture,
+.video-player .video-player-placeholder img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.video-player .video-player-placeholder {
+  cursor: pointer;
+}
+
+.video-player .video-player-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 64px;
+  height: 64px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid currentcolor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.video-player .video-player-play::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 3px);
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-left: 18px solid;
+  transform: translate(-50%, -50%);
+}
+
+.video-player .video-player-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.video-player .video-player-overlay a {
+  pointer-events: auto;
+}
+
+/*
+ * ambient-boxed (source .hero-background-video): full-bleed box 120vh tall, muted looping
+ * video centred and cropped by the box (120vh tall on mobile, 100vw tall from 900px; source
+ * switches at 1025px), with a 20vh bottom black gradient into the dark section below.
+ */
+.video-player-wrapper:has(> .video-player.ambient-boxed) {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+.video-player.ambient-boxed {
+  height: 120vh;
+  max-height: 120vh;
+  color: rgb(255 255 255);
+}
+
+.video-player.ambient-boxed .video-player-media {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+}
+
+.video-player.ambient-boxed .video-player-media video,
+.video-player.ambient-boxed .video-player-media iframe {
+  inset: 50% auto auto 50%;
+  width: auto;
+  max-width: none;
+  height: 120vh;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+}
+
+.video-player.ambient-boxed .video-player-media iframe {
+  aspect-ratio: 16 / 9;
+}
+
+.video-player.ambient-boxed::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 20vh;
+  background: linear-gradient(transparent, rgb(0 0 0 / 60%), rgb(0 0 0));
+  pointer-events: none;
+}
+
+/* ambient-boxed light (source body.body-bg-light): bottom gradient fades into the light page */
+.video-player.ambient-boxed.light::after {
+  background: linear-gradient(transparent, rgb(243 242 238 / 60%), rgb(243 242 238));
+}
+
+.video-player.ambient-boxed .video-player-overlay {
+  z-index: 2;
+}
+
+.video-player.ambient-boxed .video-player-overlay h1,
+.video-player.ambient-boxed .video-player-overlay h2 {
+  max-width: 960px;
+  margin: 0 0 15px;
+  padding: 0 5px;
+  font-family: "Tungsten A", "Tungsten B", impact, sans-serif;
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 72.8px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+}
+
+@media (width >= 900px) {
+  .video-player.ambient-boxed .video-player-media video,
+  .video-player.ambient-boxed .video-player-media iframe {
+    height: 100vw;
+  }
+
+  /* light source pages keep the video 120vh tall at every width (inline style on source) */
+  .video-player.ambient-boxed.light .video-player-media video,
+  .video-player.ambient-boxed.light .video-player-media iframe {
+    height: 120vh;
+  }
+}
+
+/* controls with a direct video file: native player with poster (source two-column teaser) */
+.video-player.controls {
+  margin-bottom: 40px;
+  color: rgb(0 0 0);
+}
+
+.video-player.controls .video-player-media:has(video) {
+  aspect-ratio: 3 / 2;
+}
+
+.video-player.controls .video-player-media video {
+  object-fit: contain;
+}
+
+@media (width >= 900px) {
+  .video-player.controls {
+    max-width: 585px;
+    height: 100%;
+    margin-bottom: 0;
+  }
+}

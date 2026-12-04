@@ -1,0 +1,54 @@
+{
+  "legacy-article-full-hero": {
+    "ignorePageInstances": true,
+    "reason": "Catalog per-page selectors misplace legacy components on this template: .esg-team-speakers people grids as accordion-panel (dark) / columns-profile, .banner-refreshed intro headings as hero-banner / columns-profile, section.two-column-text as columns-profile. The generalized instances[] cover every catalog block element (checked against all 191 page.html files)."
+  },
+  "landing-page": {
+    "ignorePageInstances": true,
+    "reason": "Catalog per-page selectors misread blocks on this template: careers/meet-our-people .banner-refreshed 'LATEST CAREERS' / name banners as columns-profile (legacy default content, as on legacy-article-full-hero), an .m-flash card on industries/versicherung-de as hero-banner, single m-accordion items and HubSpot sub-elements. The generalized instances[] cover every catalog block element on all 175 pages (selector check: 0 missing/wrongBlock)."
+  },
+  "article": {
+    "ignorePageInstances": true,
+    "reason": "Catalog per-page selectors misread blocks on this template: services/financial-crime-risk-regulation-and-finance #team-and-speaker .m-team__card-grid as columns-profile (cards-job team, as on ACF/homepage), #main itself as form on financial-data-access-regulation-2025-update, and nth-child chains for forms/sign-posts. The generalized instances[] cover every catalog block element on all 59 pages (selector check: 0 missing/wrongBlock)."
+  },
+  "legacy-case-study": {
+    "ignorePageInstances": true,
+    "reason": "Catalog per-page selector for form on how-capco-propelled... is the whole body > div.wrapper (nth-child chain) instead of the .m-form; the generalized body > .wrapper .m-form:has(form) covers it and every other catalog block element on all 7 pages (selector check: 0 missing/wrongBlock)."
+  },
+  "legacy-page-contact-form": {
+    "ignorePageInstances": true,
+    "reason": "Catalog per-page selectors misread blocks on this template: body > div:nth-child(8) wrapper as form (nth-child chain), .banner-refreshed intro banners as columns-profile (legacy default content, as on legacy-article-full-hero/landing-page), single ee-placeholder spot figures as cards-label-tile and single esg-accordion links as accordion-panel. The generalized instances[] cover every other catalog block element on all 36 pages (cover check 79/81; the 2 left are the banner-refreshed intros)."
+  },
+  "offering-page": {
+    "ignorePageInstances": true,
+    "reason": "Catalog per-page selectors on this template are nth-child chains for single m-accordion items and the m-form-tabs section wrapper; the generalized instances[] cover every catalog block element on all 9 pages (cover check 27/27) and also the m-team grids (cards-job team) and sign-posts the catalog missed."
+  },
+  "solution-suite-page": {
+    "ignorePageInstances": true,
+    "reason": "Catalog per-page selectors on this template are nth-child chains for single m-accordion items and one o-promo-banner article; the generalized instances[] (incl. .o-promo-banner > .u-wrapper > .o-promo-banner__card from article-contact-form) cover every catalog block element on both pages (cover check 17/17)."
+  },
+  "legacy-hero-accordion-list": {
+    "ignorePageInstances": true,
+    "reason": "Catalog form pageInstance is the whole second body > div.wrapper (nth-child chain) holding the article body; the generalized form instance (body > .wrapper .m-form:has(form)) covers every HubSpot form (selector check: 0 missing/wrongBlock on all 5 pages)."
+  },
+  "legacy-hero-text-cta": {
+    "ignorePageInstances": true,
+    "reason": "Catalog per-page selectors misread blocks: the meet-our-people/bernard #banner-go-to-career-search .banner-refreshed button banner as columns-profile (legacy default content, as on landing-page/legacy-article-full-hero) and nth-child chains (body > main > div:nth-child(3)). The generalized instances[] cover the slider heroes, parallax quote and image-with-cta banners on every page."
+  },
+  "legacy-landing-page": {
+    "ignorePageInstances": true,
+    "reason": "Catalog per-page selectors are nth-child chains (horizontal slider, latest-careers, article-teasers wrappers), single esg-accordion button links, and section.two-column-text as columns-profile (columns-media, as on legacy-article-full-hero). The generalized instances[] cover every catalog block element on all 6 pages (selector check: 0 missing/wrongBlock)."
+  },
+  "article-download-tab-form": {
+    "ignorePageInstances": true,
+    "reason": "Catalog per-page selectors on this template are nth-child chains for single m-accordion FAQ items, an m-form-tabs div > div chain and per-page o-small-banner.aNNN hash classes; the generalized instances[] (site union) cover every catalog block element on all 7 pages (cover check 15/15) and also the blocks the catalog missed (liquidity-in-motion o-services + m-form-tabs, confidence-equation stories carousel, great-advisory-reset HubSpot form + YouTube rich text)."
+  },
+  "legacy-article-contact-form": {
+    "ignorePageInstances": true,
+    "reason": "Catalog per-page form selectors are the whole body > div:nth-child(N) wrapper (105 pages, holding the article body) and the accordion ones are single esg-accordion item links (nth-child chains); the generalized instances[] (site union) cover every catalog block element on all 121 pages (cover check 244/244) plus the blocks the catalog missed (c-highlight-hero heroes, rich-text YouTube embeds, article-teasers-refreshed, rich-text tables)."
+  },
+  "legacy-event-panelists": {
+    "ignorePageInstances": true,
+    "reason": "Catalog form pageInstances are the whole body > div:nth-child(5) wrapper (nth-child chain); the generalized instances[] (site union, as on legacy-article-contact-form) cover every catalog block element on all 17 pages (selector check: 0 missing/wrongBlock) plus the blocks the catalog missed (spot-list previous editions, slider-item heroes, rich-text agenda tables/YouTube, article teasers)."
+  }
+}

@@ -1,0 +1,798 @@
+/* image-cta / quote faces (same stack as columns-media case-study and cards-teaser staggered):
+   Tungsten (licensed) -> Oswald, UniversCond / Helvetica Neue LT 47 Lt Cn -> Roboto Condensed */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300..700&family=Roboto+Condensed:wght@300..400&display=swap');
+
+/* full-bleed banner: the wrapper escapes the section content width */
+.hero-banner-wrapper {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+/*
+ * Source (.o-small-banner) is 520px / 420px tall and pulled 111px up under the header,
+ * so the visible part below the header is 409px (mobile) / 309px (desktop).
+ */
+.hero-banner {
+  position: relative;
+  min-height: 409px;
+  overflow: hidden;
+  color: #fff;
+}
+
+/* media keeps the source crop: rendered at full source height, top 111px hidden */
+.hero-banner .hero-banner-media {
+  position: absolute;
+  inset: -111px 0 0;
+  z-index: 1;
+}
+
+.hero-banner .hero-banner-media picture,
+.hero-banner .hero-banner-media img,
+.hero-banner .hero-banner-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-banner .hero-banner-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  max-width: 1200px;
+  min-height: 224px;
+  margin: 0 max(20px, calc((100% - 1200px) / 2));
+  padding: 40px 0 65px;
+}
+
+.hero-banner .hero-banner-content h1 {
+  max-width: 720px;
+  margin: 0 0 20px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.hero-banner .hero-banner-content p {
+  max-width: 720px;
+  margin: 0;
+  color: #fff;
+  font-family: var(--body-font-family);
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.hero-banner .hero-banner-content p.button-wrapper {
+  margin: 20px 0 0;
+}
+
+main .hero-banner a.button:any-link {
+  border-color: var(--dark-text-color);
+  background-color: transparent;
+  color: var(--dark-text-color);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 14px;
+}
+
+main .hero-banner a.button:hover,
+main .hero-banner a.button:focus-visible {
+  border-color: var(--dark-text-color);
+  background-color: var(--dark-text-color);
+  color: var(--dark-color);
+}
+
+.hero-banner.no-image {
+  min-height: unset;
+}
+
+.hero-banner.no-image .hero-banner-content {
+  min-height: unset;
+}
+
+/*
+ * boxed-title: legacy `.hero-slider` banner (85vh, 60vh on tall viewports) with a dark
+ * 40% scrim and a left-aligned Tungsten title in a 1112px wrapper.
+ */
+.hero-banner.boxed-title {
+  min-height: 60vh;
+}
+
+@media (height <= 900px) {
+  .hero-banner.boxed-title {
+    min-height: 85vh;
+  }
+}
+
+@media (height <= 600px) {
+  .hero-banner.boxed-title {
+    min-height: 100vh;
+  }
+}
+
+.hero-banner.boxed-title .hero-banner-media {
+  inset: 0;
+}
+
+/* source image keeps its natural ratio, top aligned, cropped at the banner bottom */
+.hero-banner.boxed-title .hero-banner-media img {
+  height: auto;
+  min-height: 100%;
+}
+
+.hero-banner.boxed-title .hero-banner-content {
+  position: absolute;
+  inset: 0;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 60px 0 0;
+  background-color: rgb(0 0 0 / 40%);
+}
+
+.hero-banner.boxed-title .hero-banner-box {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1112px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+.hero-banner.boxed-title .hero-banner-content h1 {
+  max-width: none;
+  margin: 0 0 6px;
+  color: #fff;
+  font-family: "Tungsten A", "Tungsten B", oswald, impact, sans-serif;
+  font-size: clamp(40px, calc(31.3846px + 2.0513vw), 56px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* sub-title ("FIND YOUR PLACE"): UniversCond, 40px up to 420px, fluid, 46px from 1200px */
+.hero-banner.boxed-title .hero-banner-content p:not(.button-wrapper) {
+  max-width: none;
+  margin: 0 0 15px;
+  color: #fff;
+  font-family: var(--body-font-family);
+  font-size: clamp(40px, calc(36.7692px + 0.7692vw), 46px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+/*
+ * topic: `.o-banner` industry/topic hero (title, lead, category intro, category tags,
+ * stat cards). Source is 100vh tall, pulled 111px up under the header; its content box
+ * starts at the banner top (20px lower from 900px) and centres the columns vertically.
+ */
+.hero-banner.topic .hero-banner-media img {
+  min-height: 640px;
+}
+
+.hero-banner.topic .hero-banner-content {
+  box-sizing: border-box;
+  min-height: 100vh;
+  margin-top: -111px;
+  margin-bottom: 0;
+  padding: 0;
+}
+
+.hero-banner.topic .hero-banner-content h1 {
+  max-width: none;
+  margin: 0 0 20px;
+  color: #fff;
+  font-family: var(--heading-font-family);
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 60px;
+}
+
+.hero-banner.topic .hero-banner-content .hero-banner-lead {
+  max-width: none;
+  margin: 0 0 35px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.hero-banner.topic .hero-banner-intro,
+.hero-banner.topic .hero-banner-tags {
+  display: none;
+}
+
+/* stat cards sit at the banner bottom on small screens */
+.hero-banner.topic .hero-banner-stats {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  width: 100%;
+}
+
+.hero-banner.topic .hero-banner-stat {
+  display: flex;
+  position: relative;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.hero-banner.topic .hero-banner-content .hero-banner-stat p {
+  max-width: none;
+  margin: 0;
+  color: var(--light-color);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.hero-banner.topic .hero-banner-stat strong {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  color: #fff;
+  font-family: var(--heading-font-family);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+@media (width >= 900px) {
+  .hero-banner.topic .hero-banner-content {
+    flex-flow: row wrap;
+    place-content: center space-between;
+    align-items: flex-start;
+    min-height: max(640px, 100vh);
+    margin-top: -91px;
+    margin-bottom: -20px;
+  }
+
+  .hero-banner.topic .hero-banner-main {
+    width: 55%;
+  }
+
+  .hero-banner.topic .hero-banner-content h1 {
+    margin-bottom: 30px;
+    font-size: 90px;
+    line-height: 96px;
+  }
+
+  .hero-banner.topic .hero-banner-content .hero-banner-lead {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .hero-banner.topic .hero-banner-content .hero-banner-intro {
+    display: block;
+    max-width: none;
+    margin: 35px 0;
+    color: var(--light-color);
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .hero-banner.topic .hero-banner-tags {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 660px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero-banner.topic .hero-banner-tags li {
+    display: flex;
+    align-items: center;
+    align-self: flex-start;
+    margin: 0 15px 10px 0;
+    padding: 5px 15px;
+    border: 1px solid var(--light-color);
+    color: #fff;
+    font-family: var(--body-font-family);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+
+  .hero-banner.topic .hero-banner-tags li::after {
+    content: "";
+    display: block;
+    flex: none;
+    width: 9px;
+    height: 9px;
+    margin-left: 5px;
+    background:
+      linear-gradient(currentcolor, currentcolor) center / 100% 1px no-repeat,
+      linear-gradient(currentcolor, currentcolor) center / 1px 100% no-repeat;
+  }
+
+  .hero-banner.topic .hero-banner-tags a:any-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .hero-banner.topic .hero-banner-stats {
+    position: static;
+    width: 35%;
+    margin: 10px 0 0 auto;
+  }
+
+  .hero-banner.topic .hero-banner-stat {
+    padding: 30px;
+    border: 1px solid #5d5d5d;
+    background: rgb(58 58 58 / 20%);
+    backdrop-filter: blur(12px);
+  }
+
+  .hero-banner.topic .hero-banner-content .hero-banner-stat p {
+    padding-left: 30px;
+    border-left: 2px solid #fff;
+  }
+
+  .hero-banner.topic .hero-banner-stat strong {
+    font-size: 30px;
+    line-height: 36px;
+  }
+}
+
+/* video: background video banner */
+.hero-banner.video .hero-banner-media video {
+  pointer-events: none;
+}
+
+@media (width >= 1200px) {
+  .hero-banner {
+    min-height: 309px;
+  }
+
+  .hero-banner .hero-banner-content {
+    min-height: 309px;
+  }
+}
+
+@media (width >= 1200px) {
+  .hero-banner.boxed-title .hero-banner-content {
+    padding-top: 80px;
+  }
+
+  .hero-banner.boxed-title .hero-banner-box {
+    padding: 0 20px;
+  }
+
+  .hero-banner.topic .hero-banner-content {
+    min-height: clamp(700px, 66.7vw, 900px);
+  }
+}
+
+/*
+ * image-cta: legacy `.image-with-cta.light-overlay` closing banner. Cover photo under a
+ * 40% white wash, centred black condensed uppercase title + big title, red big button.
+ * Source steps at 768px (mapped to 600px) and 1200px.
+ */
+.hero-banner.image-cta {
+  min-height: 0;
+  padding: 30px 0;
+  color: var(--text-color);
+  text-align: center;
+}
+
+.hero-banner.image-cta .hero-banner-media {
+  inset: 0;
+}
+
+.hero-banner.image-cta .hero-banner-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgb(255 255 255 / 40%);
+}
+
+.hero-banner.image-cta .hero-banner-media img {
+  object-position: 50% 50%;
+}
+
+.hero-banner.image-cta .hero-banner-content {
+  display: block;
+  max-width: var(--content-max-width);
+  min-height: 0;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.hero-banner.image-cta .hero-banner-content :is(h1, h2) {
+  max-width: none;
+  padding: 0 20px;
+  color: var(--text-color);
+  font-family: "Tungsten A", "Tungsten B", oswald, impact, "Arial Narrow", sans-serif;
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+/* title ("WE ARE RECRUITING"): source Tungsten 500; the Oswald stand-in renders heavier, 400 matches */
+.hero-banner.image-cta .hero-banner-content h1 {
+  margin: 0 0 10px;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 4px;
+}
+
+/* big title ("ARE YOU CAPCO?"): source Tungsten 700 */
+.hero-banner.image-cta .hero-banner-content h2 {
+  margin: 0 0 20px;
+  font-size: 80px;
+  font-weight: 600;
+  line-height: 88px;
+  letter-spacing: normal;
+}
+
+.hero-banner.image-cta .hero-banner-content p.button-wrapper {
+  max-width: none;
+  margin: 0;
+}
+
+main .hero-banner.image-cta a.button:any-link {
+  display: inline-block;
+  padding: 5px 25px;
+  border: 0;
+  background-color: var(--accent-color);
+  color: var(--dark-text-color);
+  font-family: "Tungsten A", "Tungsten B", oswald, impact, "Arial Narrow", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 36px;
+  text-transform: uppercase;
+}
+
+main .hero-banner.image-cta a.button:hover,
+main .hero-banner.image-cta a.button:focus-visible {
+  border: 0;
+  background-color: var(--accent-color);
+  color: var(--dark-text-color);
+}
+
+/*
+ * quote: legacy `.parallax-image` band. Cover photo (fixed / parallax from 768px, mapped
+ * to 600px) behind a centred white condensed quote and its author line.
+ */
+.hero-banner.quote {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 330px;
+  padding: 110px 0 80px;
+  color: var(--dark-text-color);
+  text-align: center;
+}
+
+.hero-banner.quote .hero-banner-media {
+  inset: 0;
+}
+
+.hero-banner.quote .hero-banner-media img {
+  object-position: 70% 50%;
+}
+
+.hero-banner.quote .hero-banner-content {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 758px;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 30px;
+  font-family: UniversCond, "Roboto Condensed", arial, sans-serif;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.hero-banner.quote .hero-banner-content :is(p, .prosemirror-editor p) {
+  max-width: none;
+  margin: 0;
+  color: var(--dark-text-color);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: inherit;
+}
+
+/* author line: the trailing paragraph after the quote */
+.hero-banner.quote .hero-banner-content > p:not(:first-child):last-child,
+.hero-banner.quote .hero-banner-content > .prosemirror-editor:not(:first-child):last-child p {
+  margin-top: 15px;
+  font-size: 18px;
+  line-height: 1.33;
+}
+
+@media (width >= 600px) {
+  .hero-banner.image-cta {
+    padding: 35px 0;
+  }
+
+  .hero-banner.image-cta .hero-banner-content :is(h1, h2) {
+    padding: 0 50px;
+  }
+
+  .hero-banner.image-cta .hero-banner-content h1 {
+    font-size: 48px;
+  }
+
+  .hero-banner.image-cta .hero-banner-content h2 {
+    margin-bottom: 30px;
+  }
+
+  /* parallax: the photo stays fixed to the viewport, clipped to the band */
+  .hero-banner.quote {
+    clip-path: inset(0);
+  }
+
+  .hero-banner.quote .hero-banner-media {
+    position: fixed;
+    inset: 0;
+    height: 100vh;
+  }
+
+  .hero-banner.quote .hero-banner-media img {
+    object-position: 50% 50%;
+  }
+
+  .hero-banner.quote .hero-banner-content {
+    padding: 35px 30px;
+    font-size: 40px;
+  }
+
+  .hero-banner.quote .hero-banner-content > p:not(:first-child):last-child,
+  .hero-banner.quote .hero-banner-content > .prosemirror-editor:not(:first-child):last-child p {
+    margin-top: 35px;
+  }
+}
+
+@media (width >= 1200px) {
+  .hero-banner.image-cta .hero-banner-content :is(h1, h2) {
+    padding: 0 200px;
+  }
+
+  .hero-banner.image-cta .hero-banner-content h2 {
+    margin-bottom: 40px;
+  }
+}
+
+/*
+ * New-design small banner (.o-small-banner): the block itself is pulled 111px up under the
+ * header (520px / 420px min-height incl. the overlap). clip-path hides the overlapped strip
+ * so the header stays visible and clickable; content keeps its 40px gap below the header.
+ */
+:where(body:not(.legacy)) .hero-banner:not(.topic, .boxed-title, .image-cta, .quote, .no-image) {
+  min-height: 520px;
+  margin-top: -111px;
+  clip-path: inset(111px 0 0);
+}
+
+:where(body:not(.legacy)) .hero-banner:not(.topic, .boxed-title, .image-cta, .quote, .no-image) .hero-banner-media {
+  inset: 0;
+}
+
+:where(body:not(.legacy)) .hero-banner:not(.topic, .boxed-title, .image-cta, .quote, .no-image) .hero-banner-content {
+  min-height: 335px;
+  padding-top: 151px;
+}
+
+@media (width >= 1200px) {
+  :where(body:not(.legacy)) .hero-banner:not(.topic, .boxed-title, .image-cta, .quote, .no-image) {
+    min-height: 420px;
+  }
+
+  :where(body:not(.legacy)) .hero-banner:not(.topic, .boxed-title, .image-cta, .quote, .no-image) .hero-banner-content {
+    min-height: 420px;
+  }
+}
+
+/*
+ * Legacy hero (default look on body.legacy pages), below the header, centred white text.
+ * legacy-dark / legacy-light: `.c-hero-slider-container` full-viewport slide (115vh, 100vh
+ * from 767px -> 600px) with an underlined Tungsten title, CTA and bottom gradient.
+ * plain legacy (white page): `.c-highlight-hero` 600px (400px mobile) image, 80px title.
+ */
+body.legacy .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) {
+  min-height: 115vh;
+  color: inherit;
+}
+
+body.legacy .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) .hero-banner-media {
+  inset: 0;
+}
+
+body.legacy .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) .hero-banner-content {
+  position: absolute;
+  top: 80px;
+  left: 0;
+  align-items: stretch;
+  width: 100%;
+  max-width: none;
+  height: calc(100% - 80px - 15vh);
+  min-height: 0;
+  margin: 0;
+  padding: 0 20px;
+  color: #fff;
+  text-align: center;
+}
+
+body.legacy .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) .hero-banner-content h1 {
+  display: inline-block;
+  position: relative;
+  left: 3px;
+  align-self: flex-start;
+  max-width: 100%;
+  margin: 0 auto;
+  color: #fff;
+  font-family: var(--heading-font-family);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+}
+
+body.legacy .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) .hero-banner-content h1::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: calc(25% - 4px);
+  width: 50%;
+  border: 2px solid currentcolor;
+}
+
+/* .text-cta: 18px Tungsten 500, 4px tracking, 70% opacity until hover */
+body.legacy .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) .hero-banner-content p.button-wrapper {
+  max-width: none;
+  margin: 50px 0 0;
+  font-family: var(--heading-font-family);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 4px;
+  opacity: 0.7;
+  transition: opacity 0.2s ease-in-out;
+}
+
+body.legacy .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) .hero-banner-content p.button-wrapper:hover {
+  opacity: 1;
+}
+
+/* .btn-big: filled red, 24px / 36px Tungsten 500 uppercase */
+body.legacy main .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) a.button:any-link {
+  display: inline-block;
+  padding: 5px 25px;
+  border: 0;
+  background-color: var(--accent-color);
+  color: var(--dark-text-color);
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 36px;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+}
+
+body.legacy main .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) a.button:hover,
+body.legacy main .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) a.button:focus-visible {
+  border: 0;
+  background-color: var(--accent-color);
+  color: var(--dark-text-color);
+}
+
+/* no CTA (event heroes): the source keeps an empty .text-cta with its 50px top margin */
+body.legacy .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) .hero-banner-content:where(:not(:has(.button-wrapper))) h1 {
+  margin-bottom: 50px;
+}
+
+/* bottom fade into the page (black, beige on legacy-light) */
+body.legacy .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  height: 15vh;
+  background: linear-gradient(transparent, rgb(0 0 0 / 60%), #000);
+  pointer-events: none;
+}
+
+body.legacy-light .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image)::after {
+  background: linear-gradient(transparent, rgb(242 241 237 / 60%), rgb(243 242 238));
+}
+
+@media (width >= 600px) {
+  body.legacy .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) {
+    min-height: 100vh;
+  }
+
+  body.legacy .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image)::after {
+    height: 30vh;
+  }
+
+  body.legacy .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) .hero-banner-content {
+    top: 0;
+    height: 100%;
+    padding: 0 80px;
+  }
+
+  body.legacy .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) .hero-banner-content h1 {
+    font-size: 46px;
+  }
+}
+
+@media (width >= 1200px) {
+  body.legacy .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) .hero-banner-content h1 {
+    font-size: 56px;
+  }
+}
+
+/* plain legacy page: highlight hero, the image sets the height */
+body.legacy:not(.legacy-dark, .legacy-light) .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) {
+  min-height: 0;
+}
+
+body.legacy:not(.legacy-dark, .legacy-light) .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image)::after {
+  content: none;
+}
+
+body.legacy:not(.legacy-dark, .legacy-light) .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) .hero-banner-media {
+  position: relative;
+  inset: auto;
+}
+
+body.legacy:not(.legacy-dark, .legacy-light) .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) .hero-banner-media picture {
+  height: auto;
+}
+
+body.legacy:not(.legacy-dark, .legacy-light) .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) .hero-banner-media img {
+  height: 600px;
+  max-height: 400px;
+}
+
+body.legacy:not(.legacy-dark, .legacy-light) .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) .hero-banner-content {
+  inset: 0;
+  align-items: center;
+  height: auto;
+  padding: 0 5%;
+}
+
+body.legacy:not(.legacy-dark, .legacy-light) .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) .hero-banner-content h1 {
+  display: block;
+  left: 0;
+  align-self: auto;
+  width: calc(100% - 40px);
+  margin: -45px 0 0;
+  font-size: clamp(40px, calc(18.4615px + 5.1282vw), 80px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: normal;
+}
+
+body.legacy:not(.legacy-dark, .legacy-light) .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) .hero-banner-content h1::after {
+  content: none;
+}
+
+@media (width >= 600px) {
+  body.legacy:not(.legacy-dark, .legacy-light) .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) .hero-banner-media img {
+    max-height: none;
+  }
+
+  body.legacy:not(.legacy-dark, .legacy-light) .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) .hero-banner-content {
+    padding: 0 5%;
+  }
+
+  body.legacy:not(.legacy-dark, .legacy-light) .hero-banner:not(.boxed-title, .video, .topic, .image-cta, .quote, .no-image) .hero-banner-content h1 {
+    margin-top: -17px;
+  }
+}

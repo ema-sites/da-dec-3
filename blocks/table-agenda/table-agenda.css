@@ -1,0 +1,121 @@
+/*
+ * Table Agenda
+ * Source (capco.com legacy event agenda): transparent table on the page background,
+ * cells padded 3.6pt 7.2pt inside an outer 3.6pt 7.2pt cell, UniversCond 18px / 23.4px,
+ * time column 100pt wide, bold. Text colour follows the section; inside a dark section
+ * it uses the source light-on-dark colours.
+ */
+.table-agenda {
+  width: 100%;
+  overflow-x: auto;
+  padding: 4.8px 9.6px;
+  box-sizing: border-box;
+  color: inherit;
+  font-family: UniversCond, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 23.4px;
+}
+
+.table-agenda table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 0;
+
+  /* set on the table too: quirks-mode tables do not inherit font metrics or colour */
+  color: inherit;
+  font-size: 18px;
+  line-height: 23.4px;
+}
+
+/* mobile: each agenda row stacks (time, session, panelist) */
+.table-agenda thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.table-agenda tr {
+  display: block;
+  padding-bottom: 20px;
+}
+
+.table-agenda th,
+.table-agenda td {
+  color: inherit;
+  display: block;
+  padding: 4.8px 9.6px;
+  border: 0;
+  text-align: left;
+  vertical-align: top;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.table-agenda th {
+  font-weight: 700;
+}
+
+.table-agenda th p,
+.table-agenda td p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.table-agenda td.table-agenda-time {
+  font-weight: 700;
+}
+
+/* tablet and up: source table layout */
+@media (width >= 600px) {
+  .table-agenda thead {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    display: table-header-group;
+  }
+
+  .table-agenda tr {
+    display: table-row;
+    padding-bottom: 0;
+  }
+
+  .table-agenda th,
+  .table-agenda td {
+    display: table-cell;
+    padding-bottom: 24.8px;
+  }
+
+  /* paragraphs carry the source 20px bottom margin themselves */
+  .table-agenda th:has(p),
+  .table-agenda td:has(p) {
+    padding-bottom: 4.8px;
+  }
+
+  .table-agenda th p,
+  .table-agenda td p {
+    margin: 0 0 20px;
+  }
+
+  .table-agenda td.table-agenda-time {
+    box-sizing: border-box;
+    width: 100pt;
+    white-space: nowrap;
+  }
+}
+
+/* on a dark section: source colours (white text, #d8d8d8 time) */
+main .section.dark .table-agenda {
+  color: rgb(255 255 255);
+}
+
+main .section.dark .table-agenda td.table-agenda-time {
+  color: rgb(216 216 216);
+}

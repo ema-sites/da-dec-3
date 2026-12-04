@@ -1,0 +1,93 @@
+/* Block: pagination -- values from source computed styles (capco .a-pagination) */
+
+.pagination {
+  color: rgb(0 0 0);
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.pagination .pagination-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pagination li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+/* prev / next chevrons: 6x8 svg, 15px from the nearest circle */
+.pagination .pagination-prev {
+  margin: 0 5px 0 0;
+}
+
+.pagination .pagination-next {
+  margin: 0 0 0 5px;
+}
+
+.pagination .pagination-prev > a,
+.pagination .pagination-prev > span,
+.pagination .pagination-next > a,
+.pagination .pagination-next > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgb(0 0 0);
+  text-decoration: none;
+}
+
+.pagination .pagination-list svg {
+  display: block;
+  width: 6px;
+  height: 8px;
+}
+
+.pagination .pagination-disabled {
+  opacity: 0.4;
+}
+
+/* numbered circles + dots: 35px, 2px solid border, 20px apart */
+.pagination .pagination-page,
+.pagination .pagination-ellipsis {
+  margin: 0 10px;
+}
+
+.pagination .pagination-page > a,
+.pagination .pagination-page > span,
+.pagination li.pagination-ellipsis {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  border: 2px solid rgb(0 0 0);
+  border-radius: 50%;
+  background-color: rgb(0 0 0 / 0%);
+  color: rgb(0 0 0);
+  font-family: arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+.pagination .pagination-current > a,
+.pagination .pagination-current > span,
+.pagination .pagination-page > a:hover {
+  background-color: rgb(0 0 0);
+  color: rgb(255 255 255);
+}

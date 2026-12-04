@@ -1,0 +1,22 @@
+{
+  "variantName": "columns-download",
+  "baseBlock": "columns",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "image + link",
+    "purpose": "download row with a document cover thumbnail, a title and a download button"
+  },
+  "contentPattern": {
+    "structure": "one row per download; cell 1: cover image; cell 2: title text; cell 3: download link (rendered as button)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_347d392ff1c5"
+  ],
+  "usage": "Use for downloadable brochures/reports listed one per row.",
+  "reuseGuidance": "Reuse for any thumbnail + title + single CTA row; use columns-media for longer copy next to media."
+}

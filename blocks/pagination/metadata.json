@@ -1,0 +1,25 @@
+{
+  "variantName": "pagination",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "button",
+    "purpose": "numbered page navigation for paginated listings (circular page numbers, ellipsis, previous/next arrows)"
+  },
+  "contentPattern": {
+    "structure": "one row, one cell containing the page links in order (e.g. \"<\", \"1\", \"2\", \"3\", \"...\", \"49\", \">\"); an unlinked or bold number marks the current page; \"...\" renders as an ellipsis; \"<\"/\">\" (or prev/next) become previous/next controls",
+    "cells": [
+      "page links"
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_e7d99e55b8b4"
+  ],
+  "usage": "Place below a listing (insights, jobs, search) to link between result pages.",
+  "reuseGuidance": "Reuse for any numbered paging control; for infinite/load-more listings use a button in default content instead."
+}

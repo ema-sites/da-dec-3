@@ -1,0 +1,83 @@
+/* full-bleed grey strip: lift the section content max-width for this block only */
+main > .section > .cards-icon-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+.cards-icon {
+  background-color: rgb(246 246 246);
+  color: rgb(10 13 16);
+}
+
+.cards-icon > ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.cards-icon .cards-icon-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 40px 0;
+  text-align: center;
+}
+
+.cards-icon .cards-icon-card-image {
+  line-height: 0;
+}
+
+.cards-icon .cards-icon-card-image img {
+  display: block;
+  width: 169px;
+  height: 169px;
+  object-fit: cover;
+}
+
+.cards-icon .cards-icon-card-body {
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.cards-icon .cards-icon-card-body p {
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 35px;
+  color: rgb(153 153 153);
+  text-align: center;
+}
+
+.cards-icon .cards-icon-card-body a:any-link,
+.cards-icon .cards-icon-card-body a:hover {
+  color: rgb(153 153 153);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.cards-icon .cards-icon-card-linked a[href]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+@media (width >= 900px) {
+  .cards-icon > ul {
+    max-width: 1176px;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cards-icon .cards-icon-card {
+    padding: 20px 50px 0;
+  }
+
+  .cards-icon .cards-icon-card-image img {
+    width: 167px;
+    height: 167px;
+  }
+}

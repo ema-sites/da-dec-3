@@ -20,7 +20,12 @@ import {
  */
 export async function loadFragment(path) {
   if (path && path.startsWith('/') && !path.startsWith('//')) {
-    const resp = await fetch(`${path}.plain.html`);
+    // Local preview serves workspace pages under /content/; the live site serves them at the root.
+    let resp;
+    if (window.location.pathname.startsWith('/content/') && !path.startsWith('/content/')) {
+      resp = await fetch(`/content${path}.plain.html`);
+    }
+    if (!resp || !resp.ok) resp = await fetch(`${path}.plain.html`);
     if (resp.ok) {
       const main = document.createElement('main');
       main.innerHTML = await resp.text();

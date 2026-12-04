@@ -1,0 +1,25 @@
+{
+  "variantName": "cards-label-tile",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "text",
+    "purpose": "small coloured label tiles (category/tag such as TIME)"
+  },
+  "contentPattern": {
+    "structure": "One row per tile. Single cell with a short text label (optionally linked). Extra cells are merged into the tile"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_962077beaab1"
+  ],
+  "usage": "Category or tag labels placed above or beside content.",
+  "reuseGuidance": "Reuse for any tag/label chip set.",
+  "decisions": [
+    "canonicalModel set to collection (repeating rows) although the catalog reported standalone"
+  ]
+}

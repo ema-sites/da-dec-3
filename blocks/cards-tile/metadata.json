@@ -1,0 +1,25 @@
+{
+  "variantName": "cards-tile",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + heading + text + button",
+    "purpose": "tall service tiles with icon, heading, sub-heading, description and Read More link on a background image"
+  },
+  "contentPattern": {
+    "structure": "One row per tile. Cell 1 (optional): background image. Cell 2: optional icon image, heading, bold sub-heading paragraph, description, and a Read More link (pinned to the bottom)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_bc9a3f5257a5"
+  ],
+  "usage": "Service/solution overview grids (e.g. Compliance & Controls, Legacy Modernization).",
+  "reuseGuidance": "Reuse for descriptive tile grids; use cards-icon for icon + short label only.",
+  "decisions": [
+    "canonicalModel set to collection (repeating rows) although the catalog reported standalone"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "variantName": "cards-job",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "link + heading + text",
+    "purpose": "job posting cards showing title and location linking to the job detail"
+  },
+  "contentPattern": {
+    "structure": "One row per job. Cell 1: job title (heading or link). Cell 2 (optional): location / meta text. The first link makes the whole card clickable"
+  },
+  "options": [
+    {
+      "class": "light",
+      "label": "Light"
+    },
+    {
+      "class": "team",
+      "label": "Team"
+    },
+    {
+      "class": "job-list",
+      "label": "Job list"
+    }
+  ],
+  "memberVariantIds": [
+    "v_061bc3687bce",
+    "v_5e22802dadee"
+  ],
+  "usage": "Job listings and featured roles. Default renders dark single-column cards with an arrow; light renders a 3-column tile grid with coloured left accent bars.",
+  "reuseGuidance": "Reuse for any title + meta link list (jobs, events). Dynamic job search belongs to job-search.",
+  "decisions": [
+    "canonicalModel set to collection (repeating rows) although the catalog reported standalone"
+  ]
+}

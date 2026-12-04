@@ -1,0 +1,46 @@
+{
+  "variantName": "accordion-panel",
+  "baseBlock": "accordion",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link",
+    "purpose": "collapsible list of topics/offerings with expandable detail"
+  },
+  "contentPattern": {
+    "structure": "One row per item. Cell 1: label (optional icon image, bold lead-in plus optional trailing text). Cell 2: expandable body (text, lists, links, images). Rows with no body render as non-expandable labels"
+  },
+  "options": [
+    {
+      "class": "dark",
+      "label": "Dark"
+    },
+    {
+      "class": "light",
+      "label": "Light"
+    },
+    {
+      "class": "grey",
+      "label": "Grey"
+    },
+    {
+      "class": "blue",
+      "label": "Blue"
+    }
+  ],
+  "memberVariantIds": [
+    "v_894bebc7cacb",
+    "v_9b9cbcd1504d",
+    "v_fab71e513c88",
+    "v_1c640825f37f",
+    "v_ba77dcbdb2d1"
+  ],
+  "usage": "Expandable topic lists such as AI propositions, industry/service lists and FAQ-style content. Use option dark, light, grey or blue to pick the panel colour scheme.",
+  "reuseGuidance": "Reuse for any collapsible list; add a colour option rather than forking. Use tabs-form for tabbed content.",
+  "decisions": [
+    "canonicalModel set to collection (repeating rows) although the catalog reported standalone"
+  ]
+}

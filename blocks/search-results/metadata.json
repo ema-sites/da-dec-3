@@ -1,0 +1,27 @@
+{
+  "variantName": "search-results",
+  "baseBlock": "search",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "large",
+    "structure": "image + heading + text + field + button",
+    "purpose": "site search page: banner with background image, heading, intro text and search field, followed by results filtered from the query index"
+  },
+  "contentPattern": {
+    "structure": "row 1: background image; row 2: heading (e.g. \"Search results\") and intro text (e.g. \"Start a new search:\"); optional row: link to a JSON index (defaults to /query-index.json). The search field and results list are generated; the ?q= URL parameter pre-fills and runs the search",
+    "cells": [
+      "image",
+      "heading + text",
+      "index link (optional)"
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_370a668141d0"
+  ],
+  "usage": "Use once on the site search results page.",
+  "reuseGuidance": "Reuse for any query-index driven search page; results need title, description, path and optional image columns in the index."
+}

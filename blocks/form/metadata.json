@@ -1,0 +1,40 @@
+{
+  "variantName": "form",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "field + text + link + list",
+    "purpose": "embedded lead, enquiry and email-capture form"
+  },
+  "contentPattern": {
+    "structure": "One row per field: Label (trailing * = required) | Type (text, email, tel, url, number, date, select, textarea, checkbox, hidden, submit) | Placeholder, or options list for select | Help text. Single-cell rows hold rich text (heading, privacy and consent copy). Optional config rows: Action | POST URL, Confirmation | thank-you message, Redirect | URL"
+  },
+  "options": [
+    {
+      "class": "boxed-heading",
+      "label": "Boxed Heading"
+    }
+  ],
+  "memberVariantIds": [
+    "v_13e1db253f42",
+    "v_7f2825ee1e04"
+  ],
+  "usage": "Contact/enquiry forms at the end of articles and case studies; compact boxed email capture (boxed-heading).",
+  "reuseGuidance": "Use for any authored form. Add boxed-heading for a short heading + single field + button layout. Submission POSTs JSON to the Action URL; without Action the form shows the confirmation message only.",
+  "variants": [
+    {
+      "variantId": "v_13e1db253f42",
+      "option": null,
+      "description": "field + text + link + list"
+    },
+    {
+      "variantId": "v_7f2825ee1e04",
+      "option": "boxed-heading",
+      "description": "heading + field + button"
+    }
+  ]
+}

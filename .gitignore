@@ -11,3 +11,8 @@ helix-importer-ui
 # Ensure these files are tracked
 !CLAUDE.md
 !AGENTS.md
+migration-work/navigation-validation/
+migration-work/footer-validation/
+# generated import bundles and reports (rebuild with aem-import-bundle.sh)
+tools/importer/*.bundle.js
+tools/importer/reports/

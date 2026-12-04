@@ -1,0 +1,11 @@
+{
+  "type": "da",
+  "sites": {
+    "da-dec-3": {
+      "previewOrg": "ema-sites",
+      "previewSite": "da-dec-3",
+      "contentHostUrl": "https://content.da.live/ema-sites/da-dec-3/",
+      "libraryUrl": "https://main--sta-boilerplate--aemdemos.aem.page/tools/sidekick/library.json"
+    }
+  }
+}

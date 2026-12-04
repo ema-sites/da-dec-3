@@ -1,0 +1,25 @@
+{
+  "variantName": "cards-icon",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + image + text",
+    "purpose": "row of circular icons with short labels highlighting benefits or features"
+  },
+  "contentPattern": {
+    "structure": "One row per card. Cell 1: icon image. Cell 2: short label text (optional link; a single link makes the whole card clickable)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_03a89a2681a7"
+  ],
+  "usage": "Benefit/feature strips with icons and short captions (e.g. alumni benefits).",
+  "reuseGuidance": "Reuse for any icon + label grid; use cards-tile for longer descriptions on background tiles.",
+  "decisions": [
+    "canonicalModel set to collection (repeating rows) although the catalog reported standalone"
+  ]
+}

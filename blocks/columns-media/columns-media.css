@@ -1,0 +1,414 @@
+/* source heading face (alumni builder): Libre Baskerville 400 */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400&display=swap');
+
+/* case-study faces: Tungsten (licensed) -> Oswald, Helvetica Neue LT 47 Lt Cn -> Roboto Condensed */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300..500&family=Roboto+Condensed:wght@300..400&display=swap');
+
+/* full-bleed: the source block spans the viewport, content inset 16px (mobile) / 32px (desktop) */
+main > .section > .columns-media-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+.columns-media {
+  color: rgb(10 13 16);
+  font-family: montserrat, var(--body-font-family);
+}
+
+.columns-media.grey {
+  background-color: var(--background-color);
+}
+
+.columns-media > div {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.columns-media > div + div {
+  margin-top: 48px;
+}
+
+.columns-media img {
+  display: block;
+  object-fit: cover;
+}
+
+/* media column: image */
+.columns-media .columns-media-img-col,
+.columns-media .columns-media-video-col {
+  order: -1;
+}
+
+.columns-media .columns-media-img-col {
+  padding: 80px 0 25px;
+}
+
+.columns-media .columns-media-img-col img {
+  width: 45.8%;
+  aspect-ratio: 315 / 430;
+  margin: 0 auto;
+}
+
+/* media column: video */
+.columns-media .columns-media-video-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.columns-media .columns-media-video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
+
+.columns-media .columns-media-video-frame iframe,
+.columns-media .columns-media-video-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.columns-media .columns-media-video-poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.columns-media .columns-media-video-poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.columns-media .columns-media-video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--dark-color);
+  color: var(--dark-text-color);
+  transform: translate(-50%, -50%);
+}
+
+.columns-media .columns-media-video-play svg {
+  width: 17.64px;
+  height: 20.16px;
+  margin-left: 3px;
+}
+
+/* text column */
+.columns-media .columns-media-text-col {
+  padding: 70px 20px 58px;
+}
+
+.columns-media .columns-media-text-col h2 {
+  margin: 25px 0 9px;
+  padding: 9px 0;
+  color: var(--text-color);
+  font-family: 'Libre Baskerville', var(--heading-font-family);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 22.4px;
+}
+
+.columns-media .columns-media-text-col p {
+  margin: 0 0 12px;
+  color: rgb(153 153 153);
+  font-size: 14px;
+  line-height: 22.4px;
+}
+
+.columns-media .columns-media-text-col p:has(a) {
+  color: rgb(10 13 16);
+}
+
+main .columns-media .columns-media-text-col a:any-link {
+  color: rgb(138 138 138);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+main .columns-media .columns-media-text-col a:hover {
+  color: var(--link-hover-color);
+}
+
+/* text column with image links (app store badges): centred CTA stack */
+.columns-media .columns-media-text-col:has(picture) {
+  padding: 100px 0 5px;
+  text-align: center;
+}
+
+.columns-media .columns-media-text-col:has(picture) h2 {
+  margin: 0 0 67px;
+  padding: 0 10px;
+  font-size: 30px;
+  line-height: 48px;
+}
+
+.columns-media .columns-media-text-col p:has(> a > picture) {
+  margin: 0 0 45px;
+}
+
+main .columns-media .columns-media-text-col p:has(> a > picture) a:any-link {
+  display: block;
+}
+
+.columns-media .columns-media-text-col p:has(> a > picture) img {
+  width: 46.1%;
+  margin: 0 auto;
+}
+
+@media (width >= 900px) {
+  .columns-media > div {
+    flex-direction: row;
+    align-items: stretch;
+    padding: 0 32px;
+  }
+
+  .columns-media > div > div {
+    flex: 0 0 50%;
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  .columns-media .columns-media-img-col,
+  .columns-media .columns-media-video-col {
+    order: unset;
+  }
+
+  .columns-media .columns-media-text-col {
+    padding: 70px 60px 58px;
+  }
+
+  .columns-media .columns-media-text-col:has(picture) {
+    padding: 100px 0 0;
+  }
+
+  /* video rows: 7/12 media, 5/12 text, vertically centred */
+  .columns-media > div:has(.columns-media-video-col) {
+    align-items: center;
+  }
+
+  .columns-media > div > .columns-media-video-col {
+    flex-basis: 58.3333%;
+  }
+
+  .columns-media > div:has(.columns-media-video-col) > .columns-media-text-col {
+    flex-basis: 41.6667%;
+  }
+}
+
+/*
+ * case-study (capco .case-study-container success-story promo): #1f1f1f card, centred
+ * condensed uppercase copy with a red rule under the headline, red LEARN MORE button,
+ * image filling the right half. Mobile stacks copy above the image. From 900px the source
+ * renders the card at transform: scale(0.9), so desktop values are the source values x 0.9.
+ */
+.columns-media.case-study {
+  color: var(--dark-text-color);
+  font-family: 'Tungsten A', 'Tungsten B', oswald, impact, 'Arial Narrow', sans-serif;
+  font-size: 18px;
+  line-height: 23.4px;
+  text-align: center;
+}
+
+.columns-media.case-study > div {
+  max-width: none;
+  margin: 0 calc(var(--content-gutter) + 3.5px);
+  padding: 0;
+  background-color: rgb(31 31 31);
+}
+
+.columns-media.case-study > div + div {
+  margin-top: 40px;
+}
+
+.columns-media.case-study .columns-media-text-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 25px;
+}
+
+.columns-media.case-study .columns-media-text-col h2 {
+  position: relative;
+  margin: 0 0 35px;
+  padding: 0;
+  color: var(--dark-text-color);
+  font-family: inherit;
+  font-size: 40px;
+
+  /* source Tungsten 500; the Oswald stand-in renders heavier and wider, so 400 matches it */
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+/* red rule under the headline */
+.columns-media.case-study .columns-media-text-col h2::after {
+  content: '';
+  position: absolute;
+  bottom: -17px;
+  left: 36%;
+  width: 28%;
+  height: 1px;
+  border-bottom: 4px solid var(--accent-color);
+}
+
+/* description copy (Helvetica Neue LT 47 Light Condensed in the source) */
+.columns-media.case-study .columns-media-text-col p {
+  margin: 0 0 35px;
+  color: var(--dark-text-color);
+  font-family: 'Helvetica Neue LT W05_47 Lt Cn', 'Roboto Condensed', 'Arial Narrow', arial, sans-serif;
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: 1.3px;
+}
+
+/* super title ("SUCCESS STORY"): the leading paragraph */
+.columns-media.case-study .columns-media-text-col > p:first-child,
+.columns-media.case-study .columns-media-text-col > .prosemirror-editor:first-child p {
+  margin: 0 0 4px;
+  font-family: 'Tungsten A', 'Tungsten B', oswald, impact, 'Arial Narrow', sans-serif;
+  font-size: 26px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.columns-media.case-study .columns-media-text-col p.button-wrapper {
+  margin: 0;
+}
+
+main .columns-media.case-study .columns-media-text-col a.button:any-link {
+  display: block;
+  width: fit-content;
+  margin: 10px auto;
+  padding: 10px 20px;
+  border: 0;
+  background-color: rgb(119 16 0);
+  color: var(--dark-text-color);
+  font-family: 'Tungsten A', 'Tungsten B', oswald, impact, 'Arial Narrow', sans-serif;
+  font-size: 24px;
+  font-weight: 100;
+  line-height: 1.5;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  transition: background 0.3s ease-out;
+}
+
+main .columns-media.case-study .columns-media-text-col a.button:hover,
+main .columns-media.case-study .columns-media-text-col a.button:focus-visible {
+  background-color: rgb(68 9 0);
+  color: var(--dark-text-color);
+}
+
+/* image: below the copy on mobile, natural aspect */
+.columns-media.case-study .columns-media-img-col {
+  order: 0;
+  padding: 0;
+}
+
+.columns-media.case-study .columns-media-img-col picture {
+  display: block;
+  height: 100%;
+}
+
+.columns-media.case-study .columns-media-img-col img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  margin: 0;
+}
+
+@media (width >= 900px) {
+  .columns-media.case-study > div {
+    max-width: 864px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .columns-media.case-study .columns-media-text-col {
+    padding: 27px 18px;
+  }
+
+  .columns-media.case-study .columns-media-text-col h2 {
+    margin-bottom: 35.1px;
+    font-size: 57.6px;
+    line-height: 1.2;
+    letter-spacing: 2.7px;
+  }
+
+  .columns-media.case-study .columns-media-text-col h2::after {
+    bottom: -18px;
+    border-bottom-width: 3.6px;
+  }
+
+  .columns-media.case-study .columns-media-text-col p {
+    margin-bottom: 31.5px;
+    font-size: 25.2px;
+    letter-spacing: 1.17px;
+  }
+
+  .columns-media.case-study .columns-media-text-col > p:first-child,
+  .columns-media.case-study .columns-media-text-col > .prosemirror-editor:first-child p {
+    margin-bottom: 3.6px;
+    font-size: 36px;
+  }
+
+  main .columns-media.case-study .columns-media-text-col a.button:any-link {
+    margin: 9px auto;
+    padding: 9px 18px;
+    font-size: 21.6px;
+    letter-spacing: 1.98px;
+  }
+
+  .columns-media.case-study .columns-media-img-col img {
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+@media (width >= 1200px) {
+  .columns-media.case-study > div {
+    max-width: 1164px;
+  }
+
+  .columns-media.case-study .columns-media-text-col {
+    padding: 54px;
+  }
+
+  main .columns-media.case-study .columns-media-text-col a.button:any-link {
+    padding: 9px 45px;
+    font-size: 28.8px;
+  }
+}
+
+/* default look inside a dark section: keep text legible (light-section appearance unchanged) */
+main .section.dark .columns-media:not(.case-study, .grey),
+main .section.dark .columns-media:not(.case-study, .grey) .columns-media-text-col h2,
+main .section.dark .columns-media:not(.case-study, .grey) .columns-media-text-col p:has(a) {
+  color: var(--dark-text-color);
+}

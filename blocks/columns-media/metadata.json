@@ -1,0 +1,33 @@
+{
+  "variantName": "columns-media",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "text + link + image",
+    "purpose": "two-column split of rich text (heading, paragraphs, links) beside an image or a video"
+  },
+  "contentPattern": {
+    "structure": "one row, two cells (either order): text cell with heading, paragraphs and links; media cell with an image, or a YouTube/Vimeo/MP4 link (optionally with a poster image) that becomes an embedded player"
+  },
+  "options": [
+    {
+      "class": "grey",
+      "label": "Grey"
+    },
+    {
+      "class": "case-study",
+      "label": "Case Study"
+    }
+  ],
+  "memberVariantIds": [
+    "v_257f67cf4539",
+    "v_bec056bd3269",
+    "v_bf62cfe8edd5"
+  ],
+  "usage": "Use for a text + image or text + video split section. Option grey: grey background treatment (design pass). Option case-study: legacy success-story promo card (super-title, headline, text, button beside an image; design pass).",
+  "reuseGuidance": "Reuse for any 50/50 text and media layout; add more rows for stacked splits."
+}

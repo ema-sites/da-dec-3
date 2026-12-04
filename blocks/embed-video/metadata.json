@@ -1,0 +1,27 @@
+{
+  "variantName": "embed-video",
+  "baseBlock": "embed",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + image + video",
+    "purpose": "full-width embedded video (YouTube/Vimeo/MP4) with optional heading and optional click-to-play poster"
+  },
+  "contentPattern": {
+    "structure": "optional row: heading; row: optional poster image; row: video URL link (YouTube, Vimeo or MP4). Option experience: row 1 the immersive experience URL (Ceros view.ceros.com or Framer site); optional rows 'Aspect ratio' and 'Mobile aspect ratio' (width / height)"
+  },
+  "options": [
+    {
+      "class": "experience",
+      "label": "Experience"
+    }
+  ],
+  "memberVariantIds": [
+    "v_63a846405fdd"
+  ],
+  "usage": "Use for a standalone video embed. Without a poster the player loads lazily when scrolled into view.",
+  "reuseGuidance": "Reuse for any single-video embed; use columns-media for a video beside text."
+}

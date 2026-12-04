@@ -1,0 +1,39 @@
+{
+  "variantName": "cards-teaser",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "large",
+    "structure": "link + heading + button",
+    "purpose": "promotional teaser cards with heading and CTA, optionally overlaid on an image"
+  },
+  "contentPattern": {
+    "structure": "One row per teaser. Cell 1 (optional): image. Cell 2: heading, optional text and a CTA link (last link is the CTA). Without an image the card renders as a solid tile"
+  },
+  "options": [
+    {
+      "class": "text-over-image",
+      "label": "Text Over Image"
+    },
+    {
+      "class": "staggered",
+      "label": "Staggered"
+    },
+    {
+      "class": "promo",
+      "label": "Promo"
+    }
+  ],
+  "memberVariantIds": [
+    "v_6fc0f5872e1f",
+    "v_53a399e467ec"
+  ],
+  "usage": "Download-report teasers and image teasers such as \"What we offer\" mosaics. Use text-over-image to overlay text on the image. Option staggered: legacy vertical-articles tiles in two staggered columns (design pass).",
+  "reuseGuidance": "Reuse for promo/CTA card sets; use cards-tile for descriptive service tiles.",
+  "decisions": [
+    "canonicalModel set to collection (repeating rows) although the catalog reported standalone"
+  ]
+}

@@ -1,0 +1,270 @@
+/*
+ * Search Results: source .o-small-banner (search banner) + .o-search-results (result cards).
+ * The source banner is 340px (420px from 1300px) tall and the block is pulled 111px up under
+ * the header (margin-top -111px). clip-path hides the overlapped strip so the header stays
+ * visible and clickable; the visible part below the header is 229px (309px from 1300px).
+ */
+
+/* full-bleed banner: the wrapper escapes the section content width */
+.search-results-wrapper {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+.search-results {
+  margin-top: -111px;
+  color: #fff;
+}
+
+.search-results .search-results-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 340px;
+  padding-top: 111px;
+  overflow: hidden;
+  clip-path: inset(111px 0 0);
+  background-color: #000;
+  color: #fff;
+}
+
+/* image covers the full source height; the top 111px sits under the header and is clipped */
+.search-results .search-results-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.search-results .search-results-background picture,
+.search-results .search-results-background img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*
+ * Source content box starts 30px above the visible banner (81px padding - 111px pull-up)
+ * and centres the copy; the 111px top padding on the banner plus a 30px bottom padding here
+ * reproduce that offset.
+ */
+.search-results .search-results-content {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 20px;
+  padding: 0 0 30px;
+}
+
+.search-results .search-results-copy {
+  max-width: 720px;
+}
+
+.search-results .search-results-copy h1 {
+  margin: 0 0 20px;
+  color: #fff;
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-xxl);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.search-results .search-results-copy p {
+  margin: 0 0 20px;
+  color: var(--dark-muted-text-color);
+  font-family: var(--body-font-family);
+  font-size: 18px;
+  line-height: 27px;
+}
+
+/* .a-search-input: black box, 1px grey border, 420px max */
+.search-results .search-results-form {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  margin: 0;
+  border: 1px solid var(--input-border-color);
+  background-color: #000;
+  color: var(--border-color);
+}
+
+.search-results .search-results-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 39px;
+  box-sizing: border-box;
+  margin: 0 15px 0 0;
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--dark-muted-text-color);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  line-height: 21px;
+  appearance: none;
+}
+
+.search-results .search-results-input::placeholder {
+  color: #757575;
+}
+
+.search-results .search-results-input::-webkit-search-cancel-button {
+  filter: invert(1);
+}
+
+.search-results .search-results-input:focus {
+  outline: none;
+}
+
+.search-results .search-results-form:focus-within {
+  outline: 3px solid var(--dark-muted-text-color);
+  outline-offset: 0;
+}
+
+.search-results .search-results-submit {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 20px;
+  margin: 0 15px 0 0;
+  padding: 0;
+  border: 0;
+  background-color: currentcolor;
+  color: inherit;
+  cursor: pointer;
+  mask: url('/icons/search.svg') center / contain no-repeat;
+}
+
+/* results: .o-search-results wrap (1200px, 60px top padding) */
+.search-results .search-results-status,
+.search-results .search-results-list {
+  box-sizing: border-box;
+  margin-left: max(20px, calc((100% - 1200px) / 2));
+  margin-right: max(20px, calc((100% - 1200px) / 2));
+}
+
+.search-results .search-results-status {
+  margin-top: 40px;
+  margin-bottom: 20px;
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.search-results .search-results-status:empty {
+  display: none;
+}
+
+.search-results .search-results-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* .m-article-card: black card with a 1px #5d5d5d frame */
+.search-results .search-results-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: 1px solid #5d5d5d;
+  background-color: #000;
+  color: #fff;
+}
+
+.search-results .search-results-item-image picture,
+.search-results .search-results-item-image img {
+  display: block;
+  width: 100%;
+}
+
+.search-results .search-results-item-image img {
+  height: auto;
+  aspect-ratio: 345 / 240;
+  object-fit: cover;
+}
+
+.search-results .search-results-item-body {
+  flex: 1 1 auto;
+  padding: 20px;
+}
+
+.search-results .search-results-item-body h3 {
+  margin: 0 0 15px;
+  color: #fff;
+  font-family: var(--heading-font-family);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.search-results .search-results-item-body h3 a:any-link {
+  color: #fff;
+  text-decoration: none;
+}
+
+/* whole card is clickable */
+.search-results .search-results-item-body h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.search-results .search-results-item:hover h3 a,
+.search-results .search-results-item-body h3 a:focus-visible {
+  text-decoration: underline;
+}
+
+.search-results .search-results-item-body p {
+  margin: 0;
+  color: var(--dark-muted-text-color);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  line-height: 19.6px;
+}
+
+@media (width >= 600px) {
+  .search-results .search-results-status {
+    margin-top: 60px;
+  }
+
+  .search-results .search-results-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+}
+
+@media (width >= 900px) {
+  .search-results .search-results-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .search-results .search-results-item-body {
+    padding: 30px;
+  }
+
+  .search-results .search-results-item-body h3 {
+    font-size: 18px;
+  }
+}
+
+@media (width >= 1300px) {
+  .search-results .search-results-banner {
+    min-height: 420px;
+  }
+
+  .search-results .search-results-content {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

@@ -1,0 +1,275 @@
+/*
+ * Tabs Form: tab bar + panels holding fragment forms (source .m-form-tabs).
+ * Default: black panel, white text (source on a white section).
+ * light: white panel, black text (source on a black section).
+ */
+
+.tabs-form {
+  min-height: 700px;
+  font-family: var(--body-font-family);
+}
+
+/* tab bar */
+.tabs-form .tabs-form-list {
+  display: flex;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.tabs-form .tabs-form-tab {
+  display: block;
+  flex: 1 1 auto;
+  height: 72px;
+  margin: 0;
+  padding: 16px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--light-color);
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.tabs-form .tabs-form-tab[aria-selected='true'] {
+  background-color: var(--dark-color);
+  color: var(--dark-text-color);
+  cursor: default;
+}
+
+.tabs-form.light .tabs-form-tab[aria-selected='true'] {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+/* panel */
+.tabs-form .tabs-form-panel {
+  padding: 16px;
+  background-color: var(--dark-color);
+  color: var(--dark-text-color);
+}
+
+.tabs-form.light .tabs-form-panel {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+.tabs-form .tabs-form-panel[aria-hidden='true'] {
+  display: none;
+}
+
+.tabs-form .tabs-form-panel .section {
+  margin: 0;
+  padding: 0;
+}
+
+.tabs-form .tabs-form-panel .section > div {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+main .tabs-form .tabs-form-panel :focus-visible {
+  outline-color: var(--dark-text-color);
+}
+
+main .tabs-form.light .tabs-form-panel :focus-visible {
+  outline-color: var(--focus-color);
+}
+
+/* fragment form inside a panel (source HubSpot stacked form) */
+.tabs-form .tabs-form-panel .form {
+  max-width: none;
+  margin: 0;
+  color: inherit;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.tabs-form .tabs-form-panel .form-body {
+  gap: 15px;
+}
+
+.tabs-form .tabs-form-panel .form-field {
+  gap: 0;
+}
+
+.tabs-form .tabs-form-panel .form-field-hidden {
+  display: none;
+}
+
+.tabs-form .tabs-form-panel .form-field label {
+  align-self: flex-start;
+  margin: 0 0 5px;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  text-transform: none;
+}
+
+.tabs-form .tabs-form-panel .form-required {
+  margin-left: 0;
+}
+
+.tabs-form .tabs-form-panel .form-help {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* checkboxes */
+.tabs-form .tabs-form-panel .form-field-checkbox {
+  gap: 15px;
+  margin-bottom: 5px;
+}
+
+.tabs-form .tabs-form-panel .form-field-checkbox label {
+  margin: 0;
+  font-weight: 500;
+}
+
+.tabs-form .tabs-form-panel .form-field-checkbox input[type="checkbox"] {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  border: 1px solid rgb(137 137 137);
+  border-radius: 3px;
+  background-color: rgb(30 30 30);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 14px 14px;
+  cursor: pointer;
+}
+
+.tabs-form .tabs-form-panel .form-field-checkbox input[type="checkbox"]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.5l3.2 3L12 3.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+.tabs-form.light .tabs-form-panel .form-field-checkbox input[type="checkbox"] {
+  background-color: var(--background-color);
+}
+
+.tabs-form.light .tabs-form-panel .form-field-checkbox input[type="checkbox"]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.5l3.2 3L12 3.5' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+.tabs-form .tabs-form-panel .form input:not([type="checkbox"], [type="radio"]),
+.tabs-form .tabs-form-panel .form select,
+.tabs-form .tabs-form-panel .form textarea {
+  height: 44px;
+  padding: 11px 15px;
+  border: 1px solid rgb(137 137 137);
+  background-color: transparent;
+  color: inherit;
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  line-height: 20px;
+  color-scheme: dark;
+}
+
+.tabs-form .tabs-form-panel .form select {
+  height: 42px;
+  padding: 10px 15px;
+}
+
+.tabs-form .tabs-form-panel .form textarea {
+  height: 100px;
+}
+
+.tabs-form.light .tabs-form-panel .form input:not([type="checkbox"], [type="radio"]),
+.tabs-form.light .tabs-form-panel .form select,
+.tabs-form.light .tabs-form-panel .form textarea {
+  color-scheme: light;
+}
+
+/* rich text rows (consent copy, group headings) */
+.tabs-form .tabs-form-panel .form-text {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 5px;
+}
+
+.tabs-form .tabs-form-panel .form-text p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+main .tabs-form .tabs-form-panel a:any-link:not(.button) {
+  color: inherit;
+  font-size: inherit;
+  text-decoration: underline;
+}
+
+main .tabs-form .tabs-form-panel a:any-link:not(.button):hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* submit */
+.tabs-form .tabs-form-panel .form-field-submit {
+  margin-top: 30px;
+}
+
+main .tabs-form .tabs-form-panel button.button {
+  border-color: rgb(0 95 101);
+  background-color: rgb(0 95 101);
+  color: var(--dark-text-color);
+}
+
+main .tabs-form .tabs-form-panel button.button:hover,
+main .tabs-form .tabs-form-panel button.button:focus-visible {
+  border-color: var(--dark-text-color);
+  background-color: var(--dark-text-color);
+  color: var(--dark-color);
+}
+
+main .tabs-form.light .tabs-form-panel button.button {
+  border-color: var(--text-color);
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+main .tabs-form.light .tabs-form-panel button.button:hover,
+main .tabs-form.light .tabs-form-panel button.button:focus-visible {
+  border-color: var(--text-color);
+  background-color: var(--text-color);
+  color: var(--background-color);
+}
+
+@media (width >= 900px) {
+  .tabs-form .tabs-form-tab {
+    height: 80px;
+    padding: 18px 40px;
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .tabs-form .tabs-form-panel {
+    padding: 70px 40px;
+  }
+
+  .tabs-form .tabs-form-panel .form {
+    max-width: 560px;
+  }
+
+  /* first + last name share a row (source two-column fieldset) */
+  .tabs-form .tabs-form-panel .form-body {
+    flex-flow: row wrap;
+    column-gap: 12px;
+  }
+
+  .tabs-form .tabs-form-panel .form-body > * {
+    flex: 0 0 100%;
+  }
+
+  .tabs-form .tabs-form-panel .form-body > .form-field:has(input[name="first-name"], input[name="last-name"]) {
+    flex: 0 0 calc(50% - 6px);
+  }
+}

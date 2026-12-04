@@ -1,0 +1,8 @@
+[
+  {
+    "block": "cards-job",
+    "path": "/fragments/careers/latest-jobs",
+    "pages": ["/"],
+    "matchSelector": "#latestJobs .o-careers__grid"
+  }
+]

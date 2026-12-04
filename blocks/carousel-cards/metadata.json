@@ -1,0 +1,59 @@
+{
+  "variantName": "carousel-cards",
+  "baseBlock": "carousel",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + image + heading",
+    "purpose": "horizontally scrolling row of linked teaser cards (insights, people stories, partner logos, regions) with prev/next arrows and a progress bar"
+  },
+  "contentPattern": {
+    "structure": "one row per card; cell 1: image; cell 2: optional eyebrow/date paragraph, heading, optional summary text, optional author lines and link"
+  },
+  "options": [
+    {
+      "class": "white-cards",
+      "label": "White Cards"
+    },
+    {
+      "class": "purple",
+      "label": "Purple"
+    },
+    {
+      "class": "cyan",
+      "label": "Cyan"
+    },
+    {
+      "class": "numbered-caption",
+      "label": "Numbered Caption"
+    },
+    {
+      "class": "logo",
+      "label": "Logo"
+    },
+    {
+      "class": "teal",
+      "label": "Teal"
+    }
+  ],
+  "memberVariantIds": [
+    "v_6f32fe46f860",
+    "v_10993c34fb0f",
+    "v_39cc74321dd5",
+    "v_6c457b4102f0",
+    "v_83be4962ee04",
+    "v_bf09e14c45e1",
+    "v_2df7c6020ea6",
+    "v_1ec0c54ea933",
+    "v_74391ee91f0f",
+    "v_0a65b4a9ff56",
+    "v_13a8bcfe4c96",
+    "v_47da83213c8d",
+    "v_fd72f79f9148"
+  ],
+  "usage": "Use for 3+ linked teaser cards shown as a sliding row. Options: white-cards, purple, cyan (card color treatments, styled in design pass), numbered-caption (auto \"01.\" index above caption), logo (images contained, not cropped).",
+  "reuseGuidance": "Reuse for any sliding card row; use a cards-* block instead when cards should wrap into a static grid."
+}

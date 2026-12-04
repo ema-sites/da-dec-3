@@ -1,0 +1,29 @@
+{
+  "variantName": "hero-topic",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "video + heading + text + link + image + list + button",
+    "purpose": "topic landing hero with background video, intro, topic tag links and a featured content carousel"
+  },
+  "contentPattern": {
+    "structure": "Row 1 (optional): background video link or picture. Row 2: heading, intro text and a bulleted list of topic links (rendered as tags). Rows 3+: one featured card each: image | title, text and link; shown as a dot-navigated carousel"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_1404be9ba9e3-1"
+  ],
+  "usage": "Solution/offering page hero (e.g. AI Infused).",
+  "reuseGuidance": "Use when a hero combines topic intro with rotating featured items. For a plain banner use hero-banner.",
+  "variants": [
+    {
+      "variantId": "v_1404be9ba9e3-1",
+      "option": null,
+      "description": "video + heading + text + link + image + list + button"
+    }
+  ]
+}

@@ -1,0 +1,533 @@
+.form {
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+.form .form-body {
+  display: flex;
+  margin: 0;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form .form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form .form-field label {
+  text-transform: uppercase;
+}
+
+.form .form-required {
+  margin-left: 2px;
+}
+
+.form .form-help {
+  font-size: var(--body-font-size-xs, 14px);
+}
+
+.form .form-help p {
+  margin: 0;
+}
+
+.form input:not([type="checkbox"], [type="radio"]),
+.form select,
+.form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 16px;
+  font: inherit;
+  border: 1px solid currentcolor;
+  border-radius: 0;
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+.form .form-field-checkbox {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.form .form-field-checkbox label {
+  text-transform: none;
+}
+
+.form .form-field-checkbox input {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+
+.form .form-field-checkbox .form-help {
+  flex-basis: 100%;
+}
+
+.form .form-field-submit {
+  align-items: flex-start;
+}
+
+.form .form-field-submit button {
+  margin: 0;
+}
+
+.form .form-error {
+  font-weight: bold;
+}
+
+/* boxed-heading: email-capture box (heading, label, inline field + button) */
+.form.boxed-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+  max-width: 720px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--grey-color);
+  border-radius: 8px;
+  background-color: rgb(0 0 0 / 20%);
+
+  /* source box is translucent over a dark purple page; outside dark sections paint that backdrop */
+  background-image: linear-gradient(rgb(36 20 42), rgb(46 29 52));
+  color: var(--dark-text-color);
+}
+
+main .section.dark .form.boxed-heading {
+  background-image: none;
+}
+
+.form.boxed-heading .form-heading :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  color: var(--dark-text-color);
+  font-family: var(--body-font-family);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.form.boxed-heading .form-body {
+  gap: 16px;
+}
+
+.form.boxed-heading .form-field {
+  gap: 4px;
+}
+
+.form.boxed-heading .form-field label {
+  color: rgb(209 209 209);
+  font-size: 16px;
+  line-height: 24px;
+  text-transform: none;
+}
+
+.form.boxed-heading .form-required {
+  display: none;
+}
+
+.form.boxed-heading input:not([type="checkbox"], [type="radio"]) {
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgb(136 136 136);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-size: 16px;
+}
+
+main .form.boxed-heading button.button {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  background-color: rgb(78 0 104);
+  color: var(--dark-text-color);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.form.boxed-heading .form-field-submit {
+  align-items: stretch;
+}
+
+@media (width >= 600px) {
+  .form.boxed-heading {
+    padding: 32px;
+  }
+
+  .form.boxed-heading .form-body.form-inline {
+    flex-flow: row wrap;
+    align-items: flex-end;
+  }
+
+  .form.boxed-heading .form-inline .form-field:not(.form-field-submit, .form-field-hidden) {
+    flex: 1 1 300px;
+  }
+
+  main .form.boxed-heading .form-inline button.button {
+    width: auto;
+  }
+}
+
+@media (width >= 900px) {
+  .form.boxed-heading .form-heading :is(h1, h2, h3, h4, h5, h6) {
+    font-size: 24px;
+    line-height: 30px;
+  }
+}
+
+/* compact inline form (default look, e.g. "Filter insights" bar: label, input, select, button) */
+.form:not(.boxed-heading):has(.form-inline) {
+  max-width: none;
+}
+
+.form:not(.boxed-heading) .form-body.form-inline {
+  gap: 10px;
+}
+
+.form:not(.boxed-heading) .form-inline .form-field {
+  gap: 0;
+}
+
+.form:not(.boxed-heading) .form-inline .form-field label {
+  margin: 0 0 20px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  text-transform: none;
+}
+
+/* only the first field label is shown (source: "Filter insights:"); the rest are screen-reader only */
+.form:not(.boxed-heading) .form-inline .form-field ~ .form-field label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  font-size: 16px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.form:not(.boxed-heading) .form-inline .form-required {
+  display: none;
+}
+
+.form:not(.boxed-heading) .form-inline input:not([type="checkbox"], [type="radio"]),
+.form:not(.boxed-heading) .form-inline select {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--input-border-color);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.form:not(.boxed-heading) .form-inline input::placeholder {
+  color: var(--input-border-color);
+  opacity: 1;
+}
+
+.form:not(.boxed-heading) .form-inline .form-field-text {
+  position: relative;
+}
+
+.form:not(.boxed-heading) .form-inline .form-field-text input {
+  padding-right: 40px;
+}
+
+.form:not(.boxed-heading) .form-inline .form-field-text::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  bottom: 11px;
+  width: 14px;
+  height: 14px;
+  background-color: var(--grey-color);
+  mask: url("/icons/search.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+
+.form:not(.boxed-heading) .form-inline select {
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%233a3a3a' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-position: right 14px center;
+  background-repeat: no-repeat;
+  background-size: 10px 6px;
+}
+
+.form:not(.boxed-heading) .form-inline select:has(option[value=""]:checked) {
+  color: var(--input-border-color);
+}
+
+.form:not(.boxed-heading) .form-inline .form-field-submit,
+.form:not(.boxed-heading) .form-inline .form-field-submit button {
+  align-items: stretch;
+  width: 100%;
+}
+
+@media (width >= 900px) {
+  .form:not(.boxed-heading) .form-body.form-inline {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .form:not(.boxed-heading) .form-inline .form-field {
+    flex: 0 1 308px;
+  }
+
+  .form:not(.boxed-heading) .form-inline .form-field:first-child {
+    flex: 0 1 auto;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .form:not(.boxed-heading) .form-inline .form-field:first-child label {
+    flex-shrink: 0;
+    margin: 0 30px 0 0;
+  }
+
+  .form:not(.boxed-heading) .form-inline .form-field:first-child input {
+    width: 308px;
+    flex-shrink: 1;
+  }
+
+  .form:not(.boxed-heading) .form-inline .form-field-submit,
+  .form:not(.boxed-heading) .form-inline .form-field-submit button {
+    flex: 0 0 auto;
+    width: auto;
+  }
+}
+
+/* stacked contact form (source HubSpot .hs-form stacked): every look except boxed-heading, the
+   inline filter bar and the in-panel form of tabs-form (styled there) */
+.form:not(.boxed-heading, .tabs-form-panel .form):has(.form-body:not(.form-inline)) {
+  max-width: 830px;
+}
+
+.form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) {
+  gap: 0;
+}
+
+.form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-field {
+  gap: 0;
+}
+
+.form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-field-hidden {
+  display: none;
+}
+
+/* new design (.m-hubspot): gotham 16px / 24px labels, 14px controls and consent copy */
+.form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-field label {
+  margin: 0 0 10px;
+  text-transform: none;
+}
+
+.form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-help {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* disjoint from the .form-inline controls above */
+/* stylelint-disable no-descending-specificity */
+.form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) input:not([type="checkbox"], [type="radio"]),
+.form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) select,
+.form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) textarea {
+  height: 44px;
+  margin: 0 0 15px;
+  padding: 9px 15px;
+  border: 1px solid var(--input-border-color);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-size: 14px;
+  line-height: 24px;
+}
+/* stylelint-enable no-descending-specificity */
+
+.form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) textarea {
+  height: 250px;
+}
+
+.form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-text {
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-text p {
+  margin: 0 0 15px;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+main .form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-text a:any-link:not(.button) {
+  color: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+}
+
+.form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-field-checkbox {
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 10px;
+}
+
+.form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-field-checkbox label {
+  margin: 0;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-field-checkbox input {
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--text-color);
+  background-color: var(--background-color);
+  cursor: pointer;
+}
+
+.form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-field-checkbox input:checked {
+  background: var(--background-color) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+
+/* legacy pages (.m-form): UniversCond 18px / 23.4px, grey text, 40px field spacing, teal submit */
+body.legacy .form:not(.boxed-heading, .tabs-form-panel .form):has(.form-body:not(.form-inline)) {
+  margin: 40px auto;
+  color: rgb(76 76 76);
+  font-size: var(--legacy-text-size);
+  line-height: 1.3;
+}
+
+body.legacy-dark .form:not(.boxed-heading, .tabs-form-panel .form):has(.form-body:not(.form-inline)),
+body.legacy main .section.dark .form:not(.boxed-heading, .tabs-form-panel .form):has(.form-body:not(.form-inline)) {
+  color: rgb(193 195 199);
+}
+
+body.legacy .form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-field {
+  margin: 0 0 40px;
+}
+
+body.legacy .form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-field-submit {
+  margin: 0;
+}
+
+body.legacy .form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-field label {
+  margin: 0 0 15px;
+  color: inherit;
+  font-size: var(--legacy-text-size);
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+body.legacy .form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-help {
+  margin: 0 0 20px;
+  font-size: 16px;
+  line-height: 20.8px;
+}
+
+body.legacy .form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) input:not([type="checkbox"], [type="radio"]),
+body.legacy .form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) textarea {
+  height: 47px;
+  margin: 10px 0 0;
+  padding: 12px 15px;
+  border: 1px solid rgb(187 187 187);
+  background-color: #fff;
+  color: rgb(76 76 76);
+  font-family: arial, sans-serif;
+  font-size: 18px;
+  line-height: normal;
+}
+
+body.legacy .form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) select {
+  height: 45px;
+  margin: 0;
+  padding: 11px 15px;
+  border: 1px solid rgb(193 195 199);
+  background-color: #fff;
+  color: rgb(89 92 99);
+  font-family: arial, sans-serif;
+  font-size: 18px;
+  line-height: normal;
+}
+
+body.legacy .form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) textarea {
+  height: 100px;
+  color: rgb(89 92 99);
+  font-family: inherit;
+  font-size: 16px;
+}
+
+/* consent copy: p 0 0 15px, block 40px below (25px + the last paragraph's 15px) */
+body.legacy .form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-text {
+  margin: 0 0 25px;
+  font-size: var(--legacy-text-size);
+  line-height: 1.3;
+}
+
+body.legacy .form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-text p {
+  margin: 0 0 15px;
+  color: inherit;
+  font-size: var(--legacy-text-size);
+  line-height: 1.3;
+}
+
+body.legacy .form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-text :is(ul, ol) {
+  margin: 0 0 15px;
+  padding: 0;
+  list-style: none;
+}
+
+body.legacy main .form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-text a:any-link:not(.button) {
+  color: rgb(0 0 0);
+  font-size: inherit;
+  text-decoration: none;
+}
+
+body.legacy main .form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-text a:hover:not(.button) {
+  text-decoration: underline;
+}
+
+body.legacy-dark main .form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-text a:any-link:not(.button),
+body.legacy main .section.dark .form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-text a:any-link:not(.button) {
+  color: inherit;
+}
+
+body.legacy .form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-field-checkbox {
+  gap: 20px;
+}
+
+body.legacy .form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-field-checkbox label {
+  margin: 0;
+  font-size: var(--legacy-text-size);
+  line-height: 1.3;
+  text-transform: none;
+}
+
+body.legacy .form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-field-checkbox input {
+  appearance: auto;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: none;
+}
+
+body.legacy main .form:not(.boxed-heading, .tabs-form-panel .form) .form-body:not(.form-inline) .form-field-submit button.button {
+  margin: 8px 0 6px;
+  padding: 9px 16px;
+  border: 1px solid rgb(0 95 101);
+  background-color: rgb(0 95 101);
+  color: #fff;
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 29px;
+  text-transform: uppercase;
+}

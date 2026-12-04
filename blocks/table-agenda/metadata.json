@@ -1,0 +1,31 @@
+{
+  "variantName": "table-agenda",
+  "baseBlock": "table",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "table",
+    "purpose": "event agenda listing time slots alongside session titles and speakers"
+  },
+  "contentPattern": {
+    "structure": "one row per agenda item: cell 1 time slot (e.g. \"9:00-9:05\"), cell 2 session title / description / speakers, extra cells allowed; a single-cell row spans the full width (day or break heading)",
+    "cells": [
+      "time",
+      "session"
+    ]
+  },
+  "options": [
+    {
+      "class": "header",
+      "label": "Header row"
+    }
+  ],
+  "memberVariantIds": [
+    "v_7e8b846ccf89"
+  ],
+  "usage": "Use on event pages for the agenda/schedule.",
+  "reuseGuidance": "Reuse for any time-ordered schedule; for generic data tables add a header option or use a plain table block."
+}

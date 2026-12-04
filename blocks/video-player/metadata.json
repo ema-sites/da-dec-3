@@ -1,0 +1,42 @@
+{
+  "variantName": "video-player",
+  "baseBlock": "video",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "video",
+    "purpose": "ambient background-style video (muted, looping, autoplaying) full-bleed or boxed, optionally with overlay copy"
+  },
+  "contentPattern": {
+    "structure": "row 1: link to the video (mp4, YouTube or Vimeo); optional row: poster image; optional row: overlay heading/text shown over the video",
+    "cells": [
+      "video link",
+      "poster image (optional)",
+      "overlay copy (optional)"
+    ]
+  },
+  "options": [
+    {
+      "class": "ambient-boxed",
+      "label": "Ambient Boxed"
+    },
+    {
+      "class": "light",
+      "label": "Light"
+    },
+    {
+      "class": "controls",
+      "label": "Controls (click to play)"
+    }
+  ],
+  "memberVariantIds": [
+    "v_1404be9ba9e3",
+    "v_f36e03c1184b",
+    "v_f36e03c1184b-1"
+  ],
+  "usage": "Use for brand/atmosphere videos at the top or middle of landing and careers pages.",
+  "reuseGuidance": "Reuse for any ambient or click-to-play video; add the \"controls\" option for a poster with play button and normal playback."
+}

@@ -1,0 +1,528 @@
+/* carousel-cards: values from capco.com .o-stories-carousel / .m-article-card computed styles */
+
+/* condensed stand-ins (same as columns-media): Tungsten (licensed) -> Oswald */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300..500&family=Roboto+Condensed:wght@300..400&display=swap');
+
+.carousel-cards {
+  --carousel-cards-gap: 30px;
+  --carousel-cards-card-bg: var(--dark-color);
+  --carousel-cards-card-color: var(--dark-text-color);
+  --carousel-cards-card-muted: var(--dark-muted-text-color);
+  --carousel-cards-card-border: #5d5d5d;
+
+  position: relative;
+}
+
+.carousel-cards .carousel-cards-track {
+  display: flex;
+  gap: var(--carousel-cards-gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.carousel-cards .carousel-cards-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* card (.m-article-card__link): black panel, 1px grey frame, image on top */
+.carousel-cards .carousel-cards-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--carousel-cards-card-border);
+  background-color: var(--carousel-cards-card-bg);
+  color: var(--carousel-cards-card-color);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.carousel-cards .carousel-cards-card-image {
+  aspect-ratio: 345 / 240;
+  overflow: hidden;
+}
+
+.carousel-cards .carousel-cards-card-image picture,
+.carousel-cards .carousel-cards-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carousel-cards .carousel-cards-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 30px 30px 20px;
+}
+
+/* without an author line the summary closes the card */
+.carousel-cards .carousel-cards-card-body:not(:has(.carousel-cards-card-author)) {
+  padding-bottom: 28px;
+}
+
+.carousel-cards .carousel-cards-card-body p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 19.6px;
+}
+
+/* tag | date row */
+.carousel-cards .carousel-cards-card-body .carousel-cards-card-eyebrow {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--carousel-cards-card-muted);
+}
+
+.carousel-cards .carousel-cards-card-date {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.carousel-cards .carousel-cards-card-title {
+  margin: 0 0 15px;
+  font-family: var(--heading-font-family);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: normal;
+  color: inherit;
+}
+
+.carousel-cards .carousel-cards-card-body .carousel-cards-card-desc {
+  display: -webkit-box;
+  overflow: hidden;
+  line-height: 20px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+/* author (.a-author): small label over bold name, pinned to the card bottom */
+
+/* source keeps at least 21px between summary and author (14px summary margin + 7px) */
+.carousel-cards .carousel-cards-card-body .carousel-cards-card-author {
+  margin: auto 0 0;
+  padding-top: 7px;
+}
+
+.carousel-cards .carousel-cards-card-author-label {
+  display: block;
+  font-size: 12px;
+  line-height: 16.8px;
+  color: var(--carousel-cards-card-muted);
+}
+
+.carousel-cards .carousel-cards-card-author-name {
+  display: block;
+  font-weight: 700;
+}
+
+/* footer (.m-article-card__footer): Read more button + reading time (mobile only) */
+.carousel-cards .carousel-cards-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: auto;
+  padding-top: 15px;
+}
+
+.carousel-cards .carousel-cards-card-body:has(.carousel-cards-card-author) .carousel-cards-card-footer {
+  margin-top: 0;
+}
+
+.carousel-cards .carousel-cards-card-body .carousel-cards-card-footer p {
+  margin: 0;
+}
+
+.carousel-cards .carousel-cards-card-body .carousel-cards-card-time {
+  font-size: 11px;
+  line-height: 16px;
+}
+
+main .carousel-cards .carousel-cards-card-cta a:any-link {
+  display: inline-block;
+  padding: var(--button-padding);
+  border: 0;
+  background-color: var(--carousel-cards-card-color);
+  color: var(--carousel-cards-card-bg);
+  font-size: var(--button-font-size);
+  font-weight: 700;
+  line-height: 16px;
+  text-decoration: none;
+}
+
+.carousel-cards .carousel-cards-card-linked a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.carousel-cards .carousel-cards-card-linked:focus-within {
+  outline: 2px solid currentcolor;
+  outline-offset: -2px;
+}
+
+/* controls: progress line left, square arrow buttons right */
+.carousel-cards .carousel-cards-controls {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.carousel-cards.carousel-cards-scrollable .carousel-cards-controls {
+  display: flex;
+}
+
+.carousel-cards .carousel-cards-progress {
+  position: relative;
+  flex: 0 1 315px;
+  height: 2px;
+  overflow: hidden;
+  background-color: color-mix(in srgb, currentcolor 30%, transparent);
+}
+
+.carousel-cards .carousel-cards-progress::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--carousel-cards-progress-pos, 0);
+  width: var(--carousel-cards-progress-size, 100%);
+  background-color: currentcolor;
+  transition: left 0.2s;
+}
+
+.carousel-cards .carousel-cards-nav {
+  display: flex;
+  gap: 15px;
+}
+
+.carousel-cards .carousel-cards-nav button {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid currentcolor;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-family: arial, sans-serif;
+  font-size: 0;
+  line-height: 24px;
+  cursor: pointer;
+}
+
+.carousel-cards .carousel-cards-nav button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* arrow glyph (left-arrow-box / right-arrow-box): 13 x 9 line arrow */
+.carousel-cards .carousel-cards-nav button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 13px;
+  height: 9px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 9'%3E%3Cpath d='M1 4.5h12M4.8.7 1 4.5l3.8 3.8' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: translate(-50%, -50%);
+}
+
+.carousel-cards .carousel-cards-nav .carousel-cards-next::after {
+  transform: translate(-50%, -50%) scaleX(-1);
+}
+
+/* white-cards: white panels with black text (careers "Why join us") */
+.carousel-cards.white-cards {
+  --carousel-cards-card-bg: var(--background-color);
+  --carousel-cards-card-color: var(--text-color);
+  --carousel-cards-card-muted: var(--text-color);
+}
+
+/* numbered-caption (legacy .horizontal-slider): borderless photo slides with a colored spacer bar,
+   "01." index and Tungsten caption; slides are 400px wide with 40px 25px padding, no gap */
+.carousel-cards.numbered-caption {
+  --carousel-cards-gap: 0px;
+  --carousel-cards-accent: rgb(176 42 34);
+
+  margin: 30px 0;
+}
+
+.carousel-cards.numbered-caption .carousel-cards-card {
+  padding: 40px 25px;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+}
+
+/* accent cycle per slide (spacer bar + number) */
+.carousel-cards.numbered-caption .carousel-cards-card:nth-child(5n + 2) {
+  --carousel-cards-accent: rgb(180 45 40);
+}
+
+.carousel-cards.numbered-caption .carousel-cards-card:nth-child(5n + 3) {
+  --carousel-cards-accent: rgb(245 196 87);
+}
+
+.carousel-cards.numbered-caption .carousel-cards-card:nth-child(5n + 4) {
+  --carousel-cards-accent: rgb(80 183 190);
+}
+
+.carousel-cards.numbered-caption .carousel-cards-card:nth-child(5n + 5) {
+  --carousel-cards-accent: rgb(38 95 99);
+}
+
+.carousel-cards.numbered-caption .carousel-cards-card-image {
+  aspect-ratio: auto;
+  height: 250px;
+}
+
+.carousel-cards.numbered-caption .carousel-cards-card-body,
+.carousel-cards.numbered-caption .carousel-cards-card-body:not(:has(.carousel-cards-card-author)) {
+  padding: 25px 10px 0;
+}
+
+/* hr.horizontal-slider__slide-spacer: 66 x 5 bar, 15px above the number */
+.carousel-cards.numbered-caption .carousel-cards-card-body::before {
+  content: '';
+  display: block;
+  width: 66px;
+  height: 5px;
+  margin-bottom: 15px;
+  background-color: var(--carousel-cards-accent);
+}
+
+.carousel-cards.numbered-caption .carousel-cards-card-number {
+  display: block;
+  align-self: flex-start;
+  font-family: 'Tungsten A', 'Tungsten B', impact, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 23.4px;
+  color: var(--carousel-cards-accent);
+}
+
+.carousel-cards.numbered-caption .carousel-cards-card-title {
+  margin: 0;
+  font-family: 'Tungsten A', 'Tungsten B', impact, sans-serif;
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 28.6px;
+}
+
+/* logo (partner-logo .o-stories-carousel on black): mobile slides peek 35px past the gutter
+   with 20px gaps, 20px card padding, 14px title and a black-on-black "Read more" button */
+.carousel-cards.logo {
+  --carousel-cards-gap: 20px;
+  --carousel-cards-ease: cubic-bezier(0.1, 1, 0.22, 1);
+}
+
+.carousel-cards.logo .carousel-cards-track {
+  margin-inline: calc(var(--content-gutter) * -1);
+  padding-inline: 35px;
+  scroll-padding-inline: 35px;
+}
+
+.carousel-cards.logo .carousel-cards-card-image img {
+  object-fit: cover;
+  transition: transform 0.8s var(--carousel-cards-ease);
+}
+
+/* .m-article-card__wrap leaves 14px above the title */
+.carousel-cards.logo .carousel-cards-card > .carousel-cards-card-body {
+  padding: 34px 20px 20px;
+  background-color: var(--carousel-cards-card-bg);
+}
+
+.carousel-cards.logo .carousel-cards-card-title {
+  font-size: 14px;
+}
+
+/* empty .m-article-card__author keeps 7px + 20px between title and button */
+.carousel-cards.logo .carousel-cards-card-body .carousel-cards-card-footer {
+  padding-top: 27px;
+}
+
+main .carousel-cards.logo .carousel-cards-card-cta a:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 25px;
+  border: 1px solid var(--carousel-cards-card-bg);
+  background-color: var(--carousel-cards-card-bg);
+  color: var(--carousel-cards-card-bg);
+  font-size: 14px;
+  line-height: 14px;
+}
+
+main .carousel-cards.logo .carousel-cards-card-cta a:focus-visible {
+  color: var(--carousel-cards-card-color);
+}
+
+.carousel-cards.logo .carousel-cards-progress {
+  flex-basis: 100px;
+}
+
+.carousel-cards.logo .carousel-cards-nav {
+  gap: 20px;
+}
+
+/* numbered-caption teal (legacy .horizontal-slider--rfp "Other reports"): the source never
+   initialises slick, so the 12 slides stack full width at every viewport. Each slide is a
+   #00939b tile (40px 25px padding) with a 250px "DOWNLOAD NOW" thumbnail, a red 5px rule at
+   20% of the caption width, a teal-on-teal index and a black Tungsten country caption */
+.carousel-cards.numbered-caption.teal {
+  --carousel-cards-teal: rgb(0 147 155);
+  --carousel-cards-teal-rule: rgb(176 42 34);
+  --carousel-cards-condensed: 'Tungsten A', 'Tungsten B', oswald, impact, 'Arial Narrow', sans-serif;
+}
+
+.carousel-cards.numbered-caption.teal .carousel-cards-track {
+  flex-direction: column;
+  overflow: visible;
+  scroll-snap-type: none;
+}
+
+.carousel-cards.numbered-caption.teal .carousel-cards-card {
+  flex: 0 0 auto;
+  width: 100%;
+  background-color: var(--carousel-cards-teal);
+  color: var(--dark-text-color);
+}
+
+.carousel-cards.numbered-caption.teal .carousel-cards-controls,
+.carousel-cards.numbered-caption.teal.carousel-cards-scrollable .carousel-cards-controls {
+  display: none;
+}
+
+.carousel-cards.numbered-caption.teal .carousel-cards-card-body::before {
+  width: 20%;
+  background-color: var(--carousel-cards-teal-rule);
+}
+
+.carousel-cards.numbered-caption.teal .carousel-cards-card-number {
+  font-family: var(--carousel-cards-condensed);
+  color: var(--carousel-cards-teal);
+}
+
+.carousel-cards.numbered-caption.teal .carousel-cards-card-title {
+  font-family: var(--carousel-cards-condensed);
+  color: var(--text-color);
+}
+
+@media (width >= 600px) {
+  .carousel-cards .carousel-cards-card {
+    flex-basis: calc((100% - var(--carousel-cards-gap)) / 2);
+  }
+
+  /* logo: two slides with 25px peek */
+  .carousel-cards.logo .carousel-cards-track {
+    padding-inline: 25px;
+    scroll-padding-inline: 25px;
+  }
+}
+
+@media (width >= 900px) {
+  /* source slider is 30px wider than the content column on each side (slick gutters) */
+  .carousel-cards {
+    margin-inline: calc(var(--carousel-cards-gap) * -1);
+  }
+
+  .carousel-cards .carousel-cards-track,
+  .carousel-cards .carousel-cards-controls {
+    margin-inline: var(--carousel-cards-gap);
+  }
+
+  .carousel-cards .carousel-cards-card {
+    flex-basis: calc((100% - (2 * var(--carousel-cards-gap))) / 3);
+  }
+
+  .carousel-cards .carousel-cards-card-body .carousel-cards-card-eyebrow {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 15px;
+  }
+
+  /* desktop cards show no button / reading time; the whole card is the link */
+  .carousel-cards .carousel-cards-card-footer {
+    display: none;
+  }
+
+  /* numbered-caption slides already carry their 25px gutters: no slick bleed */
+  .carousel-cards.numbered-caption .carousel-cards-track,
+  .carousel-cards.numbered-caption .carousel-cards-controls {
+    margin-inline: 0;
+  }
+
+  /* logo desktop: three 380px slides in the 1200px column (slick bleed), no peek;
+     30px 30px card padding, button parked 60px below the panel and revealed on hover */
+  .carousel-cards.logo {
+    --carousel-cards-gap: 30px;
+  }
+
+  .carousel-cards.logo .carousel-cards-track {
+    margin-inline: var(--carousel-cards-gap);
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+
+  /* the 60px button strip hangs below the card (clipped); on hover the panel rises over the
+     image by trading margin-bottom for margin-top (no transform, so the card-wide link overlay
+     keeps the card as its containing block); z-index lifts the flex item above the image */
+  .carousel-cards.logo .carousel-cards-card > .carousel-cards-card-body {
+    z-index: 1;
+    margin: 0 0 -60px;
+    padding: 30px 30px 20px;
+    transition: margin 0.8s var(--carousel-cards-ease);
+  }
+
+  .carousel-cards.logo .carousel-cards-card-title {
+    font-size: 18px;
+  }
+
+  .carousel-cards.logo .carousel-cards-card-body .carousel-cards-card-footer {
+    display: flex;
+  }
+
+  .carousel-cards.logo .carousel-cards-card:hover .carousel-cards-card-body,
+  .carousel-cards.logo .carousel-cards-card:focus-within .carousel-cards-card-body {
+    margin: -60px 0 0;
+  }
+
+  .carousel-cards.logo .carousel-cards-card:hover .carousel-cards-card-image img {
+    transform: scale(1.2);
+  }
+
+  .carousel-cards.logo .carousel-cards-progress {
+    flex-basis: 315px;
+  }
+
+  .carousel-cards.logo .carousel-cards-nav {
+    gap: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-cards.logo .carousel-cards-card-image img,
+  .carousel-cards.logo .carousel-cards-card > .carousel-cards-card-body {
+    transition: none;
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "variantName": "hero-banner",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "large",
+    "structure": "image + heading",
+    "purpose": "full-width page banner with background image or video and a title"
+  },
+  "contentPattern": {
+    "structure": "Row 1: background picture, or a link to an .mp4/.webm video (optional picture as poster). Row 2 (optional): heading and intro text"
+  },
+  "options": [
+    {
+      "class": "boxed-title",
+      "label": "Boxed Title"
+    },
+    {
+      "class": "video",
+      "label": "Video"
+    },
+    {
+      "class": "image-cta",
+      "label": "Image CTA"
+    },
+    {
+      "class": "quote",
+      "label": "Quote"
+    }
+  ],
+  "memberVariantIds": [
+    "v_ec8b3b2a2cb6",
+    "v_ef1a4ec02f5a",
+    "v_1d0f990c290d",
+    "v_ef1a4ec02f5a-1"
+  ],
+  "usage": "Top-of-page banner on content, campaign and legacy pages.",
+  "reuseGuidance": "Use for image/video banners with a short title. boxed-title places the title in a box on a taller banner; video renders a muted looping background video from the authored link.",
+  "variants": [
+    {
+      "variantId": "v_ec8b3b2a2cb6",
+      "option": null,
+      "description": "image + heading"
+    },
+    {
+      "variantId": "v_ef1a4ec02f5a",
+      "option": "boxed-title",
+      "description": "image + heading"
+    },
+    {
+      "variantId": "v_1d0f990c290d",
+      "option": "video",
+      "description": "video + heading"
+    },
+    {
+      "variantId": "v_ef1a4ec02f5a-1",
+      "option": "boxed-title",
+      "description": "image"
+    }
+  ]
+}

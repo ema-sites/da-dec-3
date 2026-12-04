@@ -1,0 +1,35 @@
+{
+  "variantName": "columns-profile",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "dense",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text + link + button + image",
+    "purpose": "intro column (heading, text, CTA button) beside a scrolling set of insight/profile cards"
+  },
+  "contentPattern": {
+    "structure": "row 1: cell 1 intro (heading, text, CTA link); any further cells in row 1 are one card each; each further row is one card: image cell + body cell (category/date, title, author)"
+  },
+  "options": [
+    {
+      "class": "services",
+      "label": "Services"
+    },
+    {
+      "class": "image-left",
+      "label": "Image Left"
+    },
+    {
+      "class": "cyan",
+      "label": "Cyan"
+    }
+  ],
+  "memberVariantIds": [
+    "v_0a77c9d66607"
+  ],
+  "usage": "Use for a section intro next to 2+ teaser cards, e.g. \"Perspectives\" with latest insights.",
+  "reuseGuidance": "Reuse when an intro column sits beside a card slider; use carousel-cards when there is no intro column."
+}

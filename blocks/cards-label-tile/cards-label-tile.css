@@ -1,0 +1,179 @@
+/* Cards Label Tile: values from source computed styles (capco.com .spot-image figure) */
+.cards-label-tile .cards-label-tile-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.cards-label-tile .cards-label-tile-item {
+  position: relative;
+  font-size: 18px;
+  line-height: 23.4px;
+}
+
+/* label badge (.spot-label) */
+.cards-label-tile .cards-label-tile-label {
+  display: inline-block;
+  margin: 0;
+  padding: 5px 15px;
+  background-color: var(--accent-color);
+  color: rgb(255 255 255);
+  font-family: 'Tungsten A', 'Tungsten B', oswald, impact, 'Arial Narrow', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 26px;
+  text-transform: uppercase;
+}
+
+.cards-label-tile .cards-label-tile-label a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cards-label-tile .cards-label-tile-linked:not(.cards-label-tile-has-media) a[href]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* media (figure.spot-image): label overlaps the top padding */
+.cards-label-tile .cards-label-tile-media {
+  position: relative;
+  padding: 18px 0 8px;
+}
+
+.cards-label-tile .cards-label-tile-media .cards-label-tile-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.cards-label-tile .cards-label-tile-media picture {
+  display: block;
+}
+
+.cards-label-tile .cards-label-tile-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 100 / 65;
+  object-fit: cover;
+}
+
+/* image tiles (.spot-holder): 35px top/bottom, 30px under every tile */
+.cards-label-tile .cards-label-tile-list:has(.cards-label-tile-has-media) {
+  padding: 35px 0;
+  row-gap: 0;
+}
+
+.cards-label-tile .cards-label-tile-has-media {
+  margin-bottom: 30px;
+}
+
+/* hover "Read more" overlay on the image (.spot-image-overlay) */
+.cards-label-tile .cards-label-tile-overlay {
+  position: absolute;
+  inset: 18px 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+.cards-label-tile .cards-label-tile-overlay:focus-visible,
+.cards-label-tile .cards-label-tile-item:hover .cards-label-tile-overlay {
+  opacity: 1;
+}
+
+.cards-label-tile .cards-label-tile-overlay-label {
+  display: block;
+  margin-top: -100px;
+  padding: 4px 16px;
+  background-color: var(--accent-color);
+  color: rgb(255 255 255);
+  font-family: 'Tungsten A', 'Tungsten B', oswald, impact, 'Arial Narrow', sans-serif;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 36px;
+  text-transform: uppercase;
+}
+
+/* body: title (.spot-title), description, date */
+.cards-label-tile .cards-label-tile-body h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  line-height: 23.4px;
+}
+
+.cards-label-tile .cards-label-tile-body .cards-label-tile-title {
+  margin: 0 0 15px;
+  padding: 8px 0;
+  color: rgb(150 155 158);
+  font-family: 'Tungsten A', 'Tungsten B', oswald, impact, 'Arial Narrow', sans-serif;
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 44.2px;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.cards-label-tile .cards-label-tile-body a:any-link {
+  color: rgb(0 0 0);
+  text-decoration: none;
+}
+
+.cards-label-tile .cards-label-tile-body .cards-label-tile-title a:any-link {
+  color: inherit;
+}
+
+.cards-label-tile .cards-label-tile-body a:any-link:hover {
+  color: var(--link-hover-color);
+}
+
+.cards-label-tile .cards-label-tile-body .cards-label-tile-title a:any-link:hover {
+  color: inherit;
+}
+
+.cards-label-tile .cards-label-tile-body p {
+  margin: 0;
+}
+
+.cards-label-tile .cards-label-tile-body .cards-label-tile-description {
+  padding: 8px 0 20px;
+  font-size: 18px;
+  line-height: 23.4px;
+}
+
+.cards-label-tile .cards-label-tile-body .cards-label-tile-date {
+  padding: 8px 0;
+  color: var(--accent-color);
+  font-size: 18px;
+  line-height: 23.4px;
+}
+
+/* dated listings (.spot-list-layout.three-col: "previous editions") */
+.cards-label-tile .cards-label-tile-list:has(.cards-label-tile-date) {
+  padding: 15px 0 0;
+  column-gap: 40px;
+}
+
+@media (width >= 900px) {
+  /* image tiles sit in a half-width column (.spot-layout inline-grid at 50%) */
+  .cards-label-tile .cards-label-tile-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cards-label-tile .cards-label-tile-list:has(.cards-label-tile-has-media) {
+    grid-template-columns: calc(50% - 40px);
+  }
+
+  .cards-label-tile .cards-label-tile-list:has(.cards-label-tile-date) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

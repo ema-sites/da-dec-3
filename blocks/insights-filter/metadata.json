@@ -1,0 +1,29 @@
+{
+  "variantName": "insights-filter",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "text + field",
+    "purpose": "keyword and topic filter bar for the insights listing"
+  },
+  "contentPattern": {
+    "structure": "Key/value rows: Label | Filter insights: ; Placeholder | Enter keyword or topic ; Topics | list of topics (first item is the \"all\" option) ; Button | Filter ; Action | listing URL (optional). Single-cell rows are read in that order"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_648ad81d2d45"
+  ],
+  "usage": "Above insight/perspective listings.",
+  "reuseGuidance": "Submits GET ?q=&topic= to Action or the current page; the listing reads those params.",
+  "variants": [
+    {
+      "variantId": "v_648ad81d2d45",
+      "option": null,
+      "description": "text + field"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+/* Cards Tile: flashcard-style tiles (source: .m-flash__card) */
+.cards-tile {
+  color: rgb(0 0 0);
+}
+
+.cards-tile > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.cards-tile .cards-tile-card {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  background-color: var(--background-color);
+  color: rgb(0 0 0);
+  text-align: center;
+}
+
+.cards-tile .cards-tile-card-background {
+  position: absolute;
+  inset: 0;
+  line-height: 0;
+}
+
+.cards-tile .cards-tile-card-background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cards-tile .cards-tile-card-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.cards-tile .cards-tile-card-body p {
+  margin: 0;
+}
+
+.cards-tile .cards-tile-card-body :is(h2, h3, h4) {
+  font-family: var(--heading-font-family);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  color: rgb(0 0 0);
+  text-align: center;
+  letter-spacing: normal;
+  margin: 0 0 5px;
+}
+
+.cards-tile .cards-tile-card-icon {
+  line-height: 0;
+}
+
+.cards-tile .cards-tile-card-icon img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.cards-tile .cards-tile-card-cta-wrapper {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.cards-tile .cards-tile-card a {
+  color: inherit;
+}
+
+.cards-tile .cards-tile-card-cta::after {
+  content: ' \2192';
+}
+
+@media (width >= 600px) {
+  .cards-tile > ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 900px) {
+  .cards-tile > ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

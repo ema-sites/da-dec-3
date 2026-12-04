@@ -1,0 +1,34 @@
+{
+  "variantName": "tabs-form",
+  "baseBlock": "tabs",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "button + field + text + link + list",
+    "purpose": "tabbed panels switching between forms (e.g. \"Contact us\" and \"Subscribe for latest insights\")"
+  },
+  "contentPattern": {
+    "structure": "one row per tab: cell 1 tab label, cell 2 panel content; the panel cell may be inline content or a single link to a fragment (under /fragments/ or a bare URL) holding the form or other blocks, loaded with loadFragment",
+    "cells": [
+      "tab label",
+      "panel content or fragment link"
+    ]
+  },
+  "options": [
+    {
+      "class": "light",
+      "label": "Light"
+    }
+  ],
+  "memberVariantIds": [
+    "v_53397c2c2ed3",
+    "v_a48f9d506899",
+    "v_ded662285da0",
+    "v_53397c2c2ed3-1"
+  ],
+  "usage": "Use at the bottom of articles/landing pages to offer contact and subscription forms side by side.",
+  "reuseGuidance": "Reuse for any tabbed switch between complex panels; keep forms in fragments so they are authored once."
+}

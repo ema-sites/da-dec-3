@@ -1,0 +1,36 @@
+[
+  {
+    "block": "cards-job",
+    "path": "/fragments/careers/latest-jobs",
+    "pages": [
+      "/careers",
+      "/careers/capco-france/culture",
+      "/careers/capco-france/votre-evolution",
+      "/careers/capco-germany",
+      "/careers/capco-germany/business-areas",
+      "/careers/capco-germany/dein-einstieg-bei-uns",
+      "/careers/capco-germany/learning-and-development",
+      "/careers/capco-germany/unsere-benefits",
+      "/careers/capco-slovakia",
+      "/careers/capco-slovakia/atp",
+      "/careers/capco-slovakia/business-areas",
+      "/careers/capco-slovakia/experienced-hires",
+      "/careers/capco-slovakia/fast-facts",
+      "/careers/capco-slovakia/learning-and-development",
+      "/careers/capco-slovakia/our-culture",
+      "/careers/career-search",
+      "/careers/entry-level-atp",
+      "/careers/entry-level-atp/usa-atp"
+    ],
+    "matchSelector": "#latestJobs .o-careers__grid"
+  },
+  {
+    "block": "columns-profile",
+    "path": "/fragments/quarterly-surveillance-newsletter-subscribe",
+    "pages": [
+      "/perspectives/capco-perspectives/quarterly-surveillance-newsletter-4",
+      "/perspectives/capco-perspectives/quarterly-surveillance-newsletter-5"
+    ],
+    "matchSelector": "#case-stuies1"
+  }
+]

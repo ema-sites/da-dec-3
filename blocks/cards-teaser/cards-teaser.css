@@ -1,0 +1,485 @@
+/* staggered faces (same stack as columns-media case-study): Tungsten (licensed) -> Oswald,
+   Helvetica Neue LT 47 Lt Cn -> Roboto Condensed */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300..500&family=Roboto+Condensed:wght@300..400&display=swap');
+
+/*
+ * Cards Teaser (source: capco .m-flash flash cards)
+ * Mobile: stacked full-width cards, 20px apart. Desktop: centred row of 4-up cards, 20px gap.
+ * Card: 200px tall, teal tile (rgb(0 95 101)), white serif title, arrow below.
+ */
+.cards-teaser {
+  color: var(--text-color);
+}
+
+.cards-teaser ul:has(> .cards-teaser-card) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.cards-teaser .cards-teaser-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  min-height: 200px;
+  overflow: hidden;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.cards-teaser .cards-teaser-card-image {
+  line-height: 0;
+}
+
+.cards-teaser .cards-teaser-card-image picture,
+.cards-teaser .cards-teaser-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cards-teaser .cards-teaser-card-image img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.cards-teaser .cards-teaser-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.cards-teaser .cards-teaser-card-body :is(h1, h2, h3, h4, h5, h6, p, ul, ol) {
+  margin: 0;
+}
+
+/* title: serif 18/24 bold */
+.cards-teaser .cards-teaser-card-body :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0 0 5px;
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-s);
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: normal;
+}
+
+.cards-teaser .cards-teaser-card-body a:any-link {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+/* CTA: text link with the source arrow (13x9) beneath it */
+.cards-teaser .cards-teaser-card-cta::after {
+  content: '';
+  display: block;
+  width: 13px;
+  height: 9px;
+  margin: 8px auto 0;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 9'%3E%3Cpath d='M0.125 3.92773H10.1523L7.62891 1.37109L8.625 0.375L12.875 4.625L8.625 8.875L7.62891 7.87891L10.1523 5.32227H0.125V3.92773Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: background-color 0.3s;
+}
+
+/* EDS auto-decorated button CTA: render as the source arrow link, not a boxed button */
+main .cards-teaser a.button:any-link {
+  display: inline-block;
+  border: 0;
+  padding: 1px 6px;
+  background: none;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 14px;
+}
+
+main .cards-teaser a.button:hover,
+main .cards-teaser a.button:focus-visible {
+  background: none;
+  color: inherit;
+}
+
+main .cards-teaser .button-container {
+  display: block;
+}
+
+/* whole card clickable when it has a single link */
+.cards-teaser .cards-teaser-card-linked .cards-teaser-card-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.cards-teaser .cards-teaser-card:hover .cards-teaser-card-cta::after {
+  background-color: var(--dark-link-hover-color);
+}
+
+/* default look with image: image on top, black text below */
+.cards-teaser .cards-teaser-card:not(.cards-teaser-card-no-image) {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+/* solid tile (no image) */
+.cards-teaser .cards-teaser-card-no-image {
+  background-color: rgb(0 95 101);
+  color: var(--dark-text-color);
+}
+
+/* text-over-image: image fills the card, body overlays it */
+.cards-teaser.text-over-image .cards-teaser-card-image {
+  position: absolute;
+  inset: 0;
+}
+
+.cards-teaser.text-over-image .cards-teaser-card-image img {
+  aspect-ratio: auto;
+}
+
+.cards-teaser.text-over-image .cards-teaser-card:not(.cards-teaser-card-no-image) {
+  background-color: rgb(0 95 101);
+  color: var(--dark-text-color);
+}
+
+.cards-teaser.text-over-image .cards-teaser-card-body {
+  position: relative;
+  z-index: 1;
+}
+
+@media (width >= 600px) {
+  .cards-teaser .cards-teaser-card {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+}
+
+@media (width >= 900px) {
+  .cards-teaser .cards-teaser-card {
+    flex-basis: calc((100% - 60px) / 4);
+  }
+
+  .cards-teaser .cards-teaser-card-cta::after {
+    margin-top: 26px;
+  }
+}
+
+/*
+ * staggered (capco legacy .vertical-articles): image tiles in two columns, the odd tiles pushed
+ * down so the columns stagger, left-aligned uppercase condensed copy. The source renders the
+ * list at transform: scale(0.9), so the values here are the source values x 0.9.
+ * Linked tiles (CTA): fixed height, heading + red READ MORE button at the bottom left.
+ * Text tiles (no CTA, .vertical-articles--manual): content height, heading + copy from the top.
+ * Mobile stacks the tiles; from 900px two staggered columns.
+ */
+.cards-teaser.staggered ul:has(> .cards-teaser-card) {
+  flex-flow: row wrap;
+  justify-content: center;
+  gap: 3.6px;
+}
+
+.cards-teaser.staggered li.cards-teaser-card {
+  flex: 0 0 100%;
+  min-height: 0;
+  font-family: 'Tungsten A', 'Tungsten B', oswald, impact, 'Arial Narrow', sans-serif;
+  font-size: 16.2px;
+  line-height: 21.06px;
+}
+
+.cards-teaser.staggered .cards-teaser-card:not(.cards-teaser-card-no-image) {
+  background-color: transparent;
+  color: var(--dark-text-color);
+}
+
+.cards-teaser.staggered .cards-teaser-card:has(.cards-teaser-card-cta) {
+  height: 270px;
+}
+
+/* image fills the tile */
+.cards-teaser.staggered .cards-teaser-card-image {
+  position: absolute;
+  inset: 0;
+}
+
+.cards-teaser.staggered .cards-teaser-card-image img {
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+.cards-teaser.staggered .cards-teaser-card-body {
+  position: relative;
+  z-index: 1;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 45px 27px;
+  text-align: start;
+}
+
+.cards-teaser.staggered .cards-teaser-card:has(.cards-teaser-card-cta) .cards-teaser-card-body {
+  justify-content: flex-end;
+  padding: 0 27px 45px;
+}
+
+.cards-teaser.staggered .cards-teaser-card-body :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  color: inherit;
+  font-family: 'Tungsten A', 'Tungsten B', oswald, impact, 'Arial Narrow', sans-serif;
+  font-size: 30.6px;
+
+  /* source Tungsten 400; Oswald 400 matches its weight */
+  font-weight: 400;
+  line-height: 39.78px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.cards-teaser.staggered .cards-teaser-card:has(.cards-teaser-card-cta) .cards-teaser-card-body :is(h1, h2, h3, h4, h5, h6) {
+  margin-bottom: 18px;
+}
+
+/* copy (Helvetica Neue LT 47 Light Condensed in the source) */
+.cards-teaser.staggered .cards-teaser-card-body p:not(.cards-teaser-card-cta-wrapper) {
+  margin: 9px 0 0;
+  font-family: 'Helvetica Neue LT W05_47 Lt Cn', 'Roboto Condensed', 'Arial Narrow', arial, sans-serif;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 23.4px;
+}
+
+/* READ MORE: dark red box at 70% opacity, full opacity on hover */
+main .cards-teaser.staggered a.cards-teaser-card-cta:any-link {
+  display: inline-block;
+  border: 0;
+  padding: 9px 18px;
+  background-color: rgb(119 16 0);
+  color: var(--dark-text-color);
+  font-family: 'Tungsten A', 'Tungsten B', oswald, impact, 'Arial Narrow', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+
+  /* source is an inline box: 18px content area + 9px padding top and bottom */
+  line-height: 18px;
+  text-decoration: none;
+
+  /* the source box overhangs its 21.06px line box by (36 - 21.06) / 2 above and below */
+  margin-block: -7.47px;
+  text-transform: uppercase;
+  opacity: 0.7;
+  transition: opacity 0.1s ease-in-out;
+}
+
+main .cards-teaser.staggered a.cards-teaser-card-cta:hover,
+main .cards-teaser.staggered a.cards-teaser-card-cta:focus-visible {
+  background-color: rgb(119 16 0);
+  color: var(--dark-text-color);
+  opacity: 1;
+}
+
+.cards-teaser.staggered a.cards-teaser-card-cta::after {
+  content: none;
+}
+
+@media (width >= 900px) {
+  .cards-teaser.staggered ul:has(> .cards-teaser-card) {
+    max-width: 868px;
+    margin: 0 auto;
+
+    /* room for the pushed-down odd column */
+    padding-bottom: 180px;
+  }
+
+  .cards-teaser.staggered li.cards-teaser-card {
+    flex-basis: calc((100% - 3.6px) / 2);
+  }
+
+  .cards-teaser.staggered .cards-teaser-card:nth-child(odd) {
+    top: 180px;
+  }
+}
+
+@media (width >= 1200px) {
+  main > .section > .cards-teaser-wrapper:has(> .cards-teaser.staggered) {
+    max-width: 1320px;
+  }
+
+  .cards-teaser.staggered ul:has(> .cards-teaser-card) {
+    max-width: 1168px;
+  }
+
+  .cards-teaser.staggered .cards-teaser-card:has(.cards-teaser-card-cta) {
+    height: 360px;
+  }
+
+  .cards-teaser.staggered .cards-teaser-card-body p:not(.cards-teaser-card-cta-wrapper) {
+    margin-top: 18px;
+    font-size: 21.6px;
+    line-height: 28.08px;
+  }
+}
+
+/*
+ * promo (capco legacy .promo-container): one full-width banner. The image (teal gradient with
+ * the photos baked in) covers the card, anchored right; black condensed title, light grey
+ * condensed copy and a teal FIND OUT MORE box on the left. From 768px the source squeezes the
+ * whole banner with transform: scaleX(0.9) (visual width 864px, 1164px from 1280px); the card
+ * does the same, laid out at visual width / 0.9 and centred with negative margins.
+ * Mobile: the source swaps to a gradient-only image; the authored desktop image is positioned
+ * so only the middle of its gradient half shows behind the text.
+ */
+.cards-teaser.promo ul:has(> .cards-teaser-card) {
+  display: block;
+}
+
+.cards-teaser.promo li.cards-teaser-card {
+  display: block;
+
+  /* the source content box is inline-block, leaving a ~5px baseline strip under it */
+  padding-bottom: 5px;
+  min-height: 0;
+  background-color: rgb(0 95 101);
+  color: rgb(0 0 0);
+  font-family: 'Helvetica Neue LT W05_47 Lt Cn', 'Roboto Condensed', 'Arial Narrow', arial, sans-serif;
+  font-size: 18px;
+  line-height: 23.4px;
+}
+
+.cards-teaser.promo .cards-teaser-card-image {
+  position: absolute;
+  inset: 0;
+}
+
+.cards-teaser.promo .cards-teaser-card-image img {
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: 40% 50%;
+}
+
+/* promo and staggered never share a block */
+/* stylelint-disable-next-line no-descending-specificity */
+.cards-teaser.promo .cards-teaser-card-body {
+  position: relative;
+  z-index: 1;
+  display: block;
+  box-sizing: border-box;
+  width: 98%;
+  min-height: 400px;
+  padding: 40px 20px;
+  text-align: start;
+}
+
+.cards-teaser.promo .cards-teaser-card-body :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0 0 20px;
+  color: rgb(0 0 0);
+  font-family: 'Tungsten A', 'Tungsten B', oswald, impact, 'Arial Narrow', sans-serif;
+  font-size: 38px;
+
+  /* source Tungsten 500; the Oswald stand-in renders heavier, so 400 matches it */
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.cards-teaser.promo .cards-teaser-card-body p:not(.cards-teaser-card-cta-wrapper) {
+  margin: 0;
+  color: rgb(225 225 225);
+  font-family: 'Helvetica Neue LT W05_47 Lt Cn', 'Roboto Condensed', 'Arial Narrow', arial, sans-serif;
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 36.4px;
+}
+
+.cards-teaser.promo .cards-teaser-card-cta-wrapper {
+  margin: 50px 0 0;
+}
+
+/* FIND OUT MORE: teal box, dark grey on hover */
+main .cards-teaser.promo a.cards-teaser-card-cta:any-link {
+  display: inline-block;
+  vertical-align: top;
+  border: 0;
+  padding: 5px 25px;
+  background-color: rgb(0 95 101);
+  color: var(--dark-text-color);
+  font-family: 'Tungsten A', 'Tungsten B', oswald, impact, 'Arial Narrow', sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 36px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 0.3s ease-out;
+}
+
+main .cards-teaser.promo a.cards-teaser-card-cta:hover,
+main .cards-teaser.promo a.cards-teaser-card-cta:focus-visible {
+  background-color: rgb(51 51 51);
+  color: var(--dark-text-color);
+}
+
+.cards-teaser.promo a.cards-teaser-card-cta::after {
+  content: none;
+}
+
+/* whole-banner link overlay stays above the image, below the button */
+.cards-teaser.promo .cards-teaser-card-linked .cards-teaser-card-cta::before {
+  z-index: 0;
+}
+
+@media (width >= 600px) {
+  .cards-teaser.promo .cards-teaser-card-body {
+    padding: 40px 60px;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-teaser.promo li.cards-teaser-card {
+    --promo-width: calc(min(864px, 100%) / 0.9);
+
+    width: var(--promo-width);
+    margin: 0 calc((100% - var(--promo-width)) / 2);
+    transform: scaleX(0.9);
+  }
+
+  .cards-teaser.promo .cards-teaser-card-image img {
+    object-position: 100% 50%;
+  }
+
+  .cards-teaser.promo .cards-teaser-card-body {
+    padding: 120px 60px;
+  }
+
+  .cards-teaser.promo .cards-teaser-card-body :is(h1, h2, h3, h4, h5, h6) {
+    margin-bottom: 40px;
+  }
+}
+
+@media (width >= 1200px) {
+  .cards-teaser.promo li.cards-teaser-card {
+    --promo-width: calc(min(1164px, 100%) / 0.9);
+  }
+
+  .cards-teaser.promo .cards-teaser-card-body :is(h1, h2, h3, h4, h5, h6, p) {
+    width: 60%;
+  }
+
+  /*
+   * source 48px / 52.8px Tungsten fits the 60% column on one line (535px wide); the much wider
+   * Oswald stand-in only fits at 38px (the source's own small-screen size), so the source line
+   * box is kept and the banner height and image crop still match
+   */
+  .cards-teaser.promo .cards-teaser-card-body :is(h1, h2, h3, h4, h5, h6) {
+    line-height: 52.8px;
+  }
+}

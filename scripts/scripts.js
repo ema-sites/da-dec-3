@@ -10,6 +10,9 @@ import {
   loadSections,
   loadCSS,
   buildBlock,
+  readBlockConfig,
+  toCamelCase,
+  toClassName,
 } from './aem.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -80,7 +83,8 @@ function buildWidgetAutoBlocks(main) {
 function buildAutoBlocks(main) {
   try {
     // auto load `*/fragments/*` references
-    const fragments = [...main.querySelectorAll('a[href*="/fragments/"]')].filter((f) => !f.closest('.fragment'));
+    // (blocks that load their own fragments, e.g. tabs-form panels, are skipped)
+    const fragments = [...main.querySelectorAll('a[href*="/fragments/"]')].filter((f) => !f.closest('.fragment, .tabs-form'));
     if (fragments.length > 0) {
       // eslint-disable-next-line import/no-cycle
       import('../blocks/fragment/fragment.js').then(({ loadFragment }) => {
@@ -143,6 +147,35 @@ function decorateButtons(main) {
 }
 
 /**
+ * Applies Section Metadata blocks to their sections (the vendored aem.js does not):
+ * `Style` becomes section classes, any other key a data attribute. The block is removed so it
+ * is never loaded as a block.
+ * @param {Element} main The main element
+ */
+function decorateSectionMetadata(main) {
+  main.querySelectorAll(':scope > div.section').forEach((section) => {
+    section.querySelectorAll('div.section-metadata').forEach((sectionMeta) => {
+      const meta = readBlockConfig(sectionMeta);
+      Object.keys(meta).forEach((key) => {
+        if (key === 'style') {
+          meta.style.split(',')
+            .filter((style) => style)
+            .map((style) => toClassName(style.trim()))
+            .forEach((style) => section.classList.add(style));
+        } else {
+          section.dataset[toCamelCase(key)] = meta[key];
+        }
+      });
+      const wrapper = sectionMeta.parentElement;
+      sectionMeta.remove();
+      const emptyWrapper = wrapper && wrapper !== section
+        && !wrapper.children.length && !wrapper.textContent.trim();
+      if (emptyWrapper) wrapper.remove();
+    });
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -151,6 +184,7 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  decorateSectionMetadata(main);
   decorateBlocks(main);
   decorateButtons(main);
 }

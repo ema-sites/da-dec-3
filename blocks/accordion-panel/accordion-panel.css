@@ -1,0 +1,202 @@
+/*
+ * Accordion Panel (capco .m-accordion__item)
+ * Each item is a coloured title bar (default teal); the expanded body sits on the
+ * section background and inherits the section text colour.
+ * Mobile base, desktop from 900px.
+ */
+.accordion-panel {
+  --accordion-panel-bar-bg: #005f65;
+  --accordion-panel-bar-color: var(--dark-text-color);
+  --accordion-panel-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 199 199'%3E%3Cpath d='m126.96 168.6-51.68-60.02L90.71 90.7l36.25 42.14 36.25-42.14 15.43 17.88-51.68 60.02Z' fill='white' transform='translate(-27.79 -30.48)'/%3E%3C/svg%3E");
+  --accordion-panel-arrow-bg: transparent;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.accordion-panel .accordion-panel-item {
+  margin: 0 0 10px;
+}
+
+.accordion-panel .accordion-panel-item-label {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 15px 20px;
+  background-color: var(--accordion-panel-bar-bg);
+  color: var(--accordion-panel-bar-color);
+  font-family: var(--body-font-family);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: left;
+  cursor: pointer;
+  list-style: none;
+}
+
+/* no icon: keep the title aligned with titles that have one (source reserves the icon slot) */
+.accordion-panel .accordion-panel-item-label:not(:has(.accordion-panel-item-icon)) {
+  padding-left: 60px;
+}
+
+.accordion-panel .accordion-panel-item-label::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-panel .accordion-panel-item-label::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-left: 10px;
+  border-radius: 50%;
+  background: var(--accordion-panel-arrow) center / contain no-repeat var(--accordion-panel-arrow-bg);
+  transition: transform 0.2s;
+}
+
+.accordion-panel .accordion-panel-item-empty > .accordion-panel-item-label {
+  cursor: default;
+}
+
+.accordion-panel .accordion-panel-item-empty > .accordion-panel-item-label::after {
+  visibility: hidden;
+}
+
+.accordion-panel .accordion-panel-item[open] > .accordion-panel-item-label::after {
+  transform: rotate(180deg);
+}
+
+.accordion-panel .accordion-panel-item-icon {
+  flex: 0 0 auto;
+  width: 30px;
+  line-height: 0;
+}
+
+.accordion-panel .accordion-panel-item-icon img {
+  width: 100%;
+  height: auto;
+}
+
+.accordion-panel .accordion-panel-item-title {
+  flex: 1 1 auto;
+}
+
+.accordion-panel .accordion-panel-item-title p {
+  margin: 0;
+}
+
+/* body: transparent, inherits section text colour */
+.accordion-panel .accordion-panel-item-body {
+  padding: 20px 20px 20px 50px;
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.accordion-panel .accordion-panel-item-body p {
+  margin: 0 0 15px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.accordion-panel .accordion-panel-item-body ul,
+.accordion-panel .accordion-panel-item-body ol {
+  margin: 14px 0;
+  padding-left: 40px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.accordion-panel .accordion-panel-item-body li {
+  margin: 0 0 10px;
+}
+
+.accordion-panel .accordion-panel-item-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* strong-wrapped links (e.g. "Download paper") are bold text links in the source */
+.accordion-panel .accordion-panel-item-body p.button-wrapper {
+  margin: 0 0 15px;
+}
+
+main .accordion-panel .accordion-panel-item-body a.button:any-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #31859b;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: left;
+  text-decoration: none;
+}
+
+main .accordion-panel .accordion-panel-item-body a.button:hover,
+main .accordion-panel .accordion-panel-item-body a.button:focus-visible {
+  background: none;
+  color: #31859b;
+  text-decoration: underline;
+}
+
+/* colour schemes: title bar background, title colour, arrow circle */
+.accordion-panel.dark {
+  --accordion-panel-bar-bg: #000;
+  --accordion-panel-arrow-bg: #000;
+}
+
+.accordion-panel.blue {
+  --accordion-panel-bar-bg: #0b3580;
+  --accordion-panel-arrow-bg: #0b3580;
+}
+
+.accordion-panel.grey,
+.accordion-panel.light {
+  --accordion-panel-bar-color: var(--text-color);
+  --accordion-panel-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 199 199'%3E%3Cpath d='m126.96 168.6-51.68-60.02L90.71 90.7l36.25 42.14 36.25-42.14 15.43 17.88-51.68 60.02Z' fill='black' transform='translate(-27.79 -30.48)'/%3E%3C/svg%3E");
+}
+
+.accordion-panel.grey {
+  --accordion-panel-bar-bg: #d3d3d3;
+  --accordion-panel-arrow-bg: #005f65;
+}
+
+.accordion-panel.light {
+  --accordion-panel-bar-bg: #fff;
+  --accordion-panel-arrow-bg: #fff;
+}
+
+/* light items carry 18px body copy in the source */
+.accordion-panel.light .accordion-panel-item-body,
+.accordion-panel.light .accordion-panel-item-body p {
+  font-size: 18px;
+}
+
+@media (width >= 900px) {
+  .accordion-panel .accordion-panel-item-label {
+    gap: 20px;
+    min-height: 70px;
+  }
+
+  .accordion-panel .accordion-panel-item-label:not(:has(.accordion-panel-item-icon)) {
+    padding-left: 80px;
+  }
+
+  .accordion-panel .accordion-panel-item-label::after {
+    width: 25px;
+    height: 25px;
+    margin-left: 20px;
+  }
+
+  .accordion-panel .accordion-panel-item-icon {
+    width: 40px;
+  }
+
+  .accordion-panel .accordion-panel-item-body {
+    padding-left: 70px;
+  }
+}
