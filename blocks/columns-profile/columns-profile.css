@@ -629,9 +629,22 @@ main .columns-profile.services .columns-profile-intro .columns-profile-desc {
   padding-top: 20px;
 }
 
-/* standards mode: keep the CTA line box at the link height (no 20px strut) */
+/* standards mode: keep the CTA line box at the link height (no strut / baseline gap) */
 .columns-profile.services .columns-profile-card-body .columns-profile-card-cta {
+  display: flex;
   line-height: 14px;
+}
+
+/* mobile: Montserrat runs slightly wider than Gotham at 11px; -0.1px restores the source's
+   line breaks (measured at 360/375/390/414px) */
+.columns-profile.services .columns-profile-card-body .columns-profile-card-desc {
+  letter-spacing: -0.1px;
+}
+
+@media (width >= 900px) {
+  .columns-profile.services .columns-profile-card-body .columns-profile-card-desc {
+    letter-spacing: normal;
+  }
 }
 
 main .columns-profile.services .columns-profile-card-cta a:any-link {
