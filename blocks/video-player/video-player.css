@@ -153,6 +153,41 @@
   }
 }
 
+/*
+ * banner (option-less video opening the page, source homepage .o-banner): full-bleed, starts
+ * 111px above the header foot (source margin-top: -111px, under the header), 100vh tall
+ * (min 640px); from 1200px (source 1300px) as tall as the 16:9 video, 700-900px.
+ */
+main > .section.video-player-banner-section {
+  margin-top: -111px;
+  padding: 0;
+}
+
+main > .section.video-player-banner-section > .video-player-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+.video-player.video-player-banner {
+  height: 100vh;
+  min-height: 640px;
+  background-color: var(--dark-color);
+  color: var(--dark-text-color);
+}
+
+.video-player.video-player-banner .video-player-media {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+}
+
+@media (width >= 1200px) {
+  .video-player.video-player-banner {
+    height: clamp(700px, 56.25vw, 900px);
+    min-height: 0;
+  }
+}
+
 /* controls with a direct video file: native player with poster (source two-column teaser) */
 .video-player.controls {
   margin-bottom: 40px;

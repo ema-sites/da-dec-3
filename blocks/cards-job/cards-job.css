@@ -63,6 +63,7 @@ main .section:not(.dark) .cards-job .cards-job-card:hover {
   font-size: 18px;
   font-weight: 700;
   line-height: 1.4;
+  letter-spacing: normal;
 }
 
 .cards-job .cards-job-card-title a:any-link {
@@ -100,6 +101,7 @@ main .section:not(.dark) .cards-job .cards-job-card:hover {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 13'%3E%3Cpath d='M1.176 2.129C1.978 1.327 2.944.926 4.074.926s2.096.401 2.898 1.203c.802.784 1.204 1.741 1.204 2.871 0 .565-.146 1.221-.438 1.969a11.5 11.5 0 0 1-1.012 2.05 34 34 0 0 1-1.203 1.778c-.4.547-.738.985-1.012 1.313l-.437.465a7 7 0 0 1-.438-.492 33 33 0 0 1-.984-1.258 26 26 0 0 1-1.23-1.832A12.400 12.400 0 0 1 .437 6.969C.146 6.221 0 5.565 0 5c0-1.13.392-2.087 1.176-2.871m1.859 3.91c.292.273.638.41 1.04.41.4 0 .747-.137 1.038-.41.292-.292.438-.638.438-1.039s-.146-.738-.438-1.012a1.4 1.4 0 0 0-1.039-.437c-.4 0-.747.146-1.039.437A1.38 1.380 0 0 0 2.625 5c0 .401.137.747.41 1.039'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
+/* mobile: arrow hangs from the row centre (source .m-job-card__arrow top: 50%, no shift) */
 .cards-job .cards-job-card-linked .cards-job-card-location::after {
   content: '';
   position: absolute;
@@ -109,7 +111,6 @@ main .section:not(.dark) .cards-job .cards-job-card:hover {
   height: 9px;
   background-color: #fff;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M.625 3.928h10.027L8.129 1.371 9.125.375l4.25 4.25-4.25 4.25-.996-.996 2.523-2.557H.625z'/%3E%3C/svg%3E") center / contain no-repeat;
-  transform: translateY(-50%);
   transition: transform 0.1s ease-in;
 }
 
@@ -162,6 +163,7 @@ main .section:not(.dark) .cards-job .cards-job-card.cards-job-card-has-image {
   font-size: 20px;
   font-weight: 600;
   line-height: 1.5;
+  letter-spacing: 0.84px;
 }
 
 .cards-job .cards-job-card-eyebrow {
@@ -284,6 +286,7 @@ main .cards-job a.cards-job-card-button:focus-visible {
 
   .cards-job .cards-job-card-linked .cards-job-card-location::after {
     right: 20px;
+    transform: translateY(-50%);
   }
 
   .cards-job .cards-job-card-linked:hover .cards-job-card-location::after {

@@ -5,7 +5,7 @@
   --header-text: #fff;
   --header-panel-border: #5d5d5d;
   --header-hover-border: #3a3a3a;
-  --header-font: gotham, 'Helvetica Neue', helvetica, arial, sans-serif;
+  --header-font: var(--body-font-family);
   --header-bar-height: 80px;
   --icon-arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='6' viewBox='0 0 7 6'%3E%3Cpath d='M6.17969 0.753906L7 1.57422L3.5 5.07422L0 1.57422L0.820312 0.753906L3.5 3.43359L6.17969 0.753906Z' fill='%23fff'/%3E%3C/svg%3E");
   --icon-chevron-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='14' viewBox='0 0 8 14' fill='none'%3E%3Cpath d='M1 1L7 7L1 13' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");

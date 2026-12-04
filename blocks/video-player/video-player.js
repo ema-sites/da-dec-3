@@ -99,6 +99,15 @@ export default function decorate(block) {
   const withControls = block.classList.contains('controls');
   const ambient = !withControls && !prefersReducedMotion.matches;
 
+  // option-less ambient video opening the page (source homepage .o-banner): full-bleed banner
+  // that runs up under the header
+  const section = block.closest('.section');
+  const optionless = !['ambient-boxed', 'light', 'controls'].some((o) => block.classList.contains(o));
+  if (optionless && section && !section.previousElementSibling) {
+    block.classList.add('video-player-banner');
+    section.classList.add('video-player-banner-section');
+  }
+
   block.querySelectorAll('picture > img').forEach((img) => {
     const url = new URL(img.src, window.location.href);
     if (url.origin !== window.location.origin || /\.svg$/i.test(url.pathname)) return;

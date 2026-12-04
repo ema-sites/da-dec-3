@@ -10,6 +10,15 @@ function isLinkOnly(p) {
   return links.length === 1 && links[0].textContent.trim() === p.textContent.trim();
 }
 
+/* Source cards are one big link; a click anywhere on a single-link card follows that link. */
+function linkWholeCard(card) {
+  const link = card.querySelector('a[href]');
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('a, button') || window.getSelection()?.toString()) return;
+    link.click();
+  });
+}
+
 /* Split a plain-text paragraph ("Tag | Date") into styled spans. */
 function splitParts(p, separator, classNames) {
   if (p.children.length) return;
@@ -96,7 +105,10 @@ function buildCard(cells) {
   const body = card.querySelector('.columns-profile-card-body');
   if (body) decorateBody(body);
   if (!body) card.classList.add('columns-profile-card-media');
-  if (card.querySelectorAll('a[href]').length === 1) card.classList.add('columns-profile-card-linked');
+  if (card.querySelectorAll('a[href]').length === 1) {
+    card.classList.add('columns-profile-card-linked');
+    linkWholeCard(card);
+  }
   return card;
 }
 
@@ -119,22 +131,30 @@ function decorateTeaser(card) {
   }
 }
 
+/* One card per click; like the source slider (slick, infinite) it wraps around at either end. */
 function scrollTrack(track, dir) {
   const card = track.querySelector('.columns-profile-card');
   if (!card) return;
+  const max = track.scrollWidth - track.clientWidth;
+  const pos = track.scrollLeft;
+  if (dir > 0 && pos >= max - 1) {
+    track.scrollTo({ left: 0, behavior: 'smooth' });
+    return;
+  }
+  if (dir < 0 && pos <= 1) {
+    track.scrollTo({ left: max, behavior: 'smooth' });
+    return;
+  }
   const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
   track.scrollBy({ left: dir * (card.offsetWidth + gap), behavior: 'smooth' });
 }
 
-function updateState(block, track, prev, next, progress) {
+/* Progress line (.m-slider__progress): fills from the left as the slider advances, empty at
+   the first slide, full at the last. */
+function updateState(block, track, progress) {
   const max = track.scrollWidth - track.clientWidth;
-  const pos = track.scrollLeft;
-  prev.disabled = pos <= 1;
-  next.disabled = pos >= max - 1;
-  const visible = max > 0 ? track.clientWidth / track.scrollWidth : 1;
-  const ratio = max > 0 ? pos / max : 0;
-  progress.style.setProperty('--columns-profile-progress-size', `${Math.max(visible, 0.1) * 100}%`);
-  progress.style.setProperty('--columns-profile-progress-pos', `${ratio * (1 - visible) * 100}%`);
+  const ratio = max > 0 ? Math.min(Math.max(track.scrollLeft / max, 0), 1) : 0;
+  progress.style.setProperty('--columns-profile-progress-size', `${ratio * 100}%`);
   block.classList.toggle('columns-profile-scrollable', max > 1);
 }
 
@@ -185,6 +205,7 @@ export default function decorate(block) {
   }
   const stacked = noIntro || block.classList.contains('services');
   if (track.children.length > 1 && !stacked) {
+    block.classList.add('columns-profile-carousel');
     block.setAttribute('role', 'region');
     block.setAttribute('aria-roledescription', 'Carousel');
     const controls = document.createElement('div');
@@ -208,7 +229,7 @@ export default function decorate(block) {
     controls.append(progress, nav);
     cardsCol.append(controls);
 
-    const refresh = () => updateState(block, track, prev, next, progress);
+    const refresh = () => updateState(block, track, progress);
     track.addEventListener('scroll', refresh, { passive: true });
     // re-measure whenever the track gets laid out or resized (body may be hidden at decorate time)
     new ResizeObserver(refresh).observe(track);
@@ -220,6 +241,18 @@ export default function decorate(block) {
   block.replaceChildren(...children);
   if (!track.children.length) block.classList.add('columns-profile-intro-only');
   if (track.children.length === 1) block.classList.add('columns-profile-single');
+
+  // section spacing of the source components: insights slider (.o-insights-carousel) and
+  // services (.o-services) sections pad 100px on desktop; an intro-only block sharing its
+  // section with job cards is the careers head (.o-careers: big sans title, 120px padding)
+  const section = block.closest('.section');
+  if (section && !noIntro && (track.children.length > 1)) {
+    section.classList.add('columns-profile-section');
+  }
+  if (section && !track.children.length && section.querySelector('.cards-job, .fragment')) {
+    block.classList.add('columns-profile-careers');
+    section.classList.add('columns-profile-careers-section');
+  }
 
   block.querySelectorAll('picture > img').forEach((img) => {
     const url = new URL(img.src, window.location.href);
