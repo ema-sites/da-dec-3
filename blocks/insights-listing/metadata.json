@@ -1,0 +1,27 @@
+{
+  "variantName": "insights-listing",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "dense",
+    "hasGrid": true,
+    "imagePattern": "img-top",
+    "structure": "filter bar + card grid + pagination",
+    "purpose": "dynamic insights listing (keyword/topic filter, paged promo cards) from a query index"
+  },
+  "contentPattern": {
+    "structure": "Key/value rows: Index | link to the query index ; Label | Filter insights: ; Placeholder | Enter keyword or topic ; Topics | list of topic labels (first item is the \"all\" option) ; Button | Filter ; No Results | message ; Unlisted | show (optional)"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "The /perspectives/capco-perspectives listing page (replaces insights-filter + static cards-job + pagination there).",
+  "reuseGuidance": "Point Index at any query index whose rows carry the listing properties (see README); URL parameters currentpage, topic and q match capco.com.",
+  "variants": [
+    {
+      "variantId": null,
+      "option": null,
+      "description": "filter bar + featured first card + 3-column promo card grid + pagination"
+    }
+  ]
+}

@@ -32,6 +32,19 @@ const options = (fs.existsSync(optionsFile) && JSON.parse(fs.readFileSync(option
 if (options.ignorePageInstances) {
   (tpl.blocks || []).forEach((b) => { delete b.pageInstances; });
 }
+// pageBlocks: { "<block>": { "<page url>": ["<selector>", ...] } } — page-scoped claims that win
+// over the catalog's pageInstances on that page (e.g. one container block replacing the catalog's
+// per-component blocks inside it). They live here because `catalog-migration.js selectors` rewrites
+// pageInstances from the catalog evidence. The block moves to the front of blocks[] so its page
+// claims are made first; elements inside a claimed element are then skipped (findBlocksOnPage).
+Object.entries(options.pageBlocks || {}).reverse().forEach(([name, pages]) => {
+  tpl.blocks = tpl.blocks || [];
+  let def = tpl.blocks.find((b) => b.name === name);
+  if (def) tpl.blocks.splice(tpl.blocks.indexOf(def), 1);
+  else def = { name, instances: [] };
+  def.pageInstances = { ...(def.pageInstances || {}), ...pages };
+  tpl.blocks.unshift(def);
+});
 const fragments = fragFile ? JSON.parse(fs.readFileSync(fragFile, 'utf8')) : [];
 
 const blockNames = [...new Set((tpl.blocks || []).map((b) => b.name))];
@@ -167,13 +180,23 @@ export default {
 
     main.appendChild(document.createElement('hr'));
     const meta = WebImporter.rules.createMetadata(main, document);
-    // page theme (capco-theme.js, detected on the source DOM): Metadata "Theme" row; EDS
-    // decorateTemplateAndTheme turns it into body classes (legacy, legacy-dark, legacy-light)
-    if (params.capcoTheme) {
+    // Extra Metadata rows that transformers stash on params (computed on the source DOM), merged
+    // after the standard Title / Description / Image rows:
+    //   params.capcoTheme (capco-theme.js): "Theme" row; EDS decorateTemplateAndTheme turns it into
+    //     body classes (legacy, legacy-dark, legacy-light)
+    //   params.capcoMeta (capco-listing-meta.js): { row name: value } listing fields (Topics,
+    //     Publication Date, Author, ...) read by the query index
+    // Empty values are dropped; with nothing to add the createMetadata block stays as it is.
+    const extraMeta = {};
+    if (params.capcoTheme) extraMeta.Theme = params.capcoTheme;
+    Object.entries(params.capcoMeta || {}).forEach(([key, value]) => {
+      if (value !== undefined && value !== null && String(value).trim() !== '') extraMeta[key] = value;
+    });
+    if (Object.keys(extraMeta).length) {
       const last = main.lastElementChild;
       const isMetaBlock = last && last.tagName === 'TABLE' && /^\\s*metadata\\s*$/i.test((last.rows && last.rows[0] && last.rows[0].textContent) || '');
       if (Object.keys(meta).length && isMetaBlock) last.remove();
-      main.append(WebImporter.Blocks.getMetadataBlock(document, { ...meta, Theme: params.capcoTheme }));
+      main.append(WebImporter.Blocks.getMetadataBlock(document, { ...meta, ...extraMeta }));
     }
     WebImporter.rules.transformBackgroundImages(main, document);
     WebImporter.rules.adjustImageUrls(main, url, params.originalURL);

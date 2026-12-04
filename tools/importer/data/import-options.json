@@ -50,5 +50,15 @@
   "legacy-event-panelists": {
     "ignorePageInstances": true,
     "reason": "Catalog form pageInstances are the whole body > div:nth-child(5) wrapper (nth-child chain); the generalized instances[] (site union, as on legacy-article-contact-form) cover every catalog block element on all 17 pages (selector check: 0 missing/wrongBlock) plus the blocks the catalog missed (spot-list previous editions, slider-item heroes, rich-text agenda tables/YouTube, article teasers)."
+  },
+  "article-contact-form": {
+    "pageBlocks": {
+      "insights-listing": {
+        "https://www.capco.com/perspectives/capco-perspectives": [
+          "#main > div.o-insights"
+        ]
+      }
+    },
+    "reason": "The insights listing page (/perspectives/capco-perspectives) imports as hero-banner + one dynamic insights-listing block (client-side, from the /perspectives/capco-perspectives/query-index.json query index) instead of the catalog detections inside #main > .o-insights (insights-filter, the first cards-job card, pagination and the totals line), which only held the static first page. Scoped to that page; every other page keeps the catalog pageInstances and instances[]."
   }
 }

@@ -4111,6 +4111,10 @@
               "#flashcards-12825 > div > div.m-flash__card-wrap > div:nth-child(1)"
             ]
           }
+        },
+        {
+          "name": "insights-listing",
+          "instances": []
         }
       ],
       "sections": [
@@ -5346,13 +5350,9 @@
           ],
           "style": null,
           "blocks": [
-            "insights-filter",
-            "cards-job",
-            "pagination"
+            "insights-listing"
           ],
-          "defaultContent": [
-            ".o-insights__totals"
-          ]
+          "defaultContent": []
         },
         {
           "id": "insights-filter",
