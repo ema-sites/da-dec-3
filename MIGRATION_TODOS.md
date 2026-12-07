@@ -17,8 +17,9 @@ sampled pages (one per template): average similarity 54.7% → 63.9%.
   message. Needs a real endpoint (HubSpot Forms API or another service).
   Also: multi-select checkbox groups become one checkbox per row; HubSpot's "Clearout.io" email
   check badge, hidden fields and the ~250-option country list are not reproduced.
-- [ ] **Site search (`/scapco-search`).** The `search-results` block reads `/query-index.json`,
-  which doesn't exist yet — configure the site's query index. The source's category tabs
+- [ ] **Site search (`/scapco-search`).** The site query index (`/query-index.json`) is now
+  configured, but it only contains **published** pages (so far only the insights pages, nav,
+  footer and form fragments are live) — publish the rest of the site for search to cover it. The source's category tabs
   (All, Insights/News/Events, Capabilities, Careers, People, Other) and grouped result counts are
   not reproduced (single results list). Result cards show image/title/description only (no date,
   author, read time).
@@ -26,10 +27,20 @@ sampled pages (one per template): average similarity 54.7% → 63.9%.
   "Clear all" don't work; the page holds a static snapshot of the first 10 jobs. Job links still
   point to capco.com's Greenhouse detail pages. `/careers/job-search/office-detail` is an empty
   shell (Greenhouse content loads client-side).
-- [ ] **Insights filter / listing pages** (`/perspectives/capco-perspectives`, insights filter):
-  the filter and pagination only build query parameters (`q`, `topic`, `currentpage`); nothing
-  reads them yet. API-built "related insights" / "More use cases" strips (e.g. on
-  `/perspectives/esg`) imported as plain content or empty.
+- [x] **Insights listing (`/perspectives/capco-perspectives`)** — done: `insights-listing` block
+  reads the `insights` query index (`/perspectives/capco-perspectives/query-index.json`, 584 rows)
+  with keyword + topic filter and source-style pagination (`?currentpage=&topic=&q=`); matches the
+  original's layout at 1920/1440/390/375. Remaining:
+  - [ ] 65 articles the original lists are missing from ours (513 vs 578): 32 listed articles in
+    the section weren't migrated (19 broken on the source, 13 not in the sitemap), 33 live outside
+    `/perspectives/capco-perspectives` (regulatory-horizon, podcasts, ESG, archive).
+  - [ ] 71 migrated pages the original doesn't list (incl. test pages) are hidden (no Listing Order).
+  - [ ] Keyword search matches title/description/tags/topics/author; the original searches article
+    body text, so result sets differ (e.g. "blockchain": 36 vs 15).
+  - [ ] Insights pages, nav, footer and form fragments are published live; the rest of the site is
+    preview only.
+- [ ] **Other listing strips:** the insights filter on other pages, and API-built "related insights"
+  / "More use cases" strips (e.g. on `/perspectives/esg`), imported as plain content or empty.
 - [ ] **Careers city / location filter dropdowns** (e.g. `/careers`, `/careers/india`, latest-jobs
   heading "I'm looking for a career in") were dropped — form controls can't be authored.
 - [ ] **Third-party embeds:**
