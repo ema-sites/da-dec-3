@@ -294,8 +294,8 @@ function gridCard(item) {
   const img = cardImage(item.image, item.title, 345, 240);
   if (img) media.append(img);
   const body = el('div', 'insights-listing-body');
-  body.append(meta(item), el('h2', 'insights-listing-title', item.title));
-  if (item.description) body.append(el('div', 'insights-listing-description', item.description));
+  // an empty description still keeps its 15px bottom margin, as on the source
+  body.append(meta(item), el('h2', 'insights-listing-title', item.title), el('div', 'insights-listing-description', item.description));
   const by = author(item);
   if (by) body.append(by);
   const footer = el('div', 'insights-listing-footer');

@@ -1,9 +1,11 @@
 /* insights-listing: capco.com .o-insights (filter bar, promo card grid, pagination); values from
    source computed styles at 1440 / 390 */
 
-/* the grey filter bar sits directly under the hero, like the source */
+/* the grey filter bar sits directly under the hero, like the source; .o-insights ends with
+   40px (80px from 900px) below the totals */
 main > .section.insights-listing-container {
   padding-top: 0;
+  padding-bottom: 40px;
 }
 
 .insights-listing {
@@ -70,8 +72,8 @@ main > .section.insights-listing-container {
 
 .insights-listing .insights-listing-keyword {
   margin-bottom: 10px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 13 13' fill='none' stroke='%238d9092' stroke-width='1.5'%3E%3Ccircle cx='5.25' cy='5.25' r='4.25'/%3E%3Cpath d='M8.4 8.4 12.25 12.25'/%3E%3C/svg%3E");
-  background-size: 13px 13px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none' stroke-miterlimit='10' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.2 12.2 17.5 17.5' stroke='%233a3a3a'/%3E%3Ccircle cx='8.44' cy='8.44' r='5.31' stroke='%23353535'/%3E%3C/svg%3E");
+  background-size: 20px 20px;
 }
 
 .insights-listing .insights-listing-keyword::placeholder {
@@ -89,8 +91,9 @@ main > .section.insights-listing-container {
 
 .insights-listing .insights-listing-topic {
   cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5' fill='none' stroke='%23484848' stroke-width='1.2'%3E%3Cpath d='M.5.5 4 4 7.5.5'/%3E%3C/svg%3E");
-  background-size: 8px 5px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M505.76 123.59a21.33 21.33 0 0 0-30.17 0L256 343.18 36.42 123.59a21.33 21.33 0 0 0-30.17 30.17l234.67 234.67a21.33 21.33 0 0 0 30.17 0l234.67-234.67a21.33 21.33 0 0 0 0-30.17Z'/%3E%3C/svg%3E");
+  background-position: right 10px center;
+  background-size: 10px 10px;
 }
 
 .insights-listing .insights-listing-topic option {
@@ -204,7 +207,7 @@ main > .section.insights-listing-container {
   transition: transform 0.8s cubic-bezier(0.1, 1, 0.22, 1);
 }
 
-/* tag / date: stacked on small screens, one line from 900px */
+/* tag / date: stacked on small screens, one line from 900px; an empty tag keeps its 14px margin */
 .insights-listing .insights-listing-meta {
   margin: 0 0 14px;
   color: var(--dark-muted-text-color);
@@ -216,10 +219,9 @@ main > .section.insights-listing-container {
   display: block;
   margin: 0 0 14px;
   line-height: 19.6px;
-}
 
-.insights-listing .insights-listing-tag:empty {
-  display: none;
+  /* Montserrat runs ~3% wider than Gotham: keeps one-line tags on one line at 375px */
+  letter-spacing: -0.2px;
 }
 
 .insights-listing .insights-listing-date {
@@ -234,7 +236,9 @@ main > .section.insights-listing-container {
   font-size: 14px;
   font-weight: 600;
   line-height: 24px;
-  letter-spacing: normal;
+
+  /* Baskervville runs ~3% wider than Baskerville: keeps the source line breaks */
+  letter-spacing: -0.2px;
   text-align: left;
   text-transform: none;
 }
@@ -267,7 +271,9 @@ main > .section.insights-listing-container {
   font-size: 14px;
   font-weight: 700;
   line-height: 19.6px;
-  letter-spacing: -0.14px;
+
+  /* source -0.14px on Gotham; Montserrat bold is wider, -0.38px keeps the source line breaks */
+  letter-spacing: -0.38px;
 }
 
 .insights-listing .insights-listing-footer {
@@ -300,7 +306,8 @@ main .insights-listing a.insights-listing-button:any-link {
 }
 
 main .insights-listing a.insights-listing-button:hover,
-main .insights-listing a.insights-listing-button:focus-visible {
+main .insights-listing a.insights-listing-button:focus-visible,
+.insights-listing .insights-listing-link .insights-listing-button:hover {
   border-color: var(--dark-text-color);
   background-color: var(--grey-color);
   color: var(--dark-text-color);
@@ -316,8 +323,13 @@ main .insights-listing a.insights-listing-button:focus-visible {
 
 /* ---------- featured first card (.o-promo-banner__card--small) ---------- */
 
+/* the featured image keeps its natural ratio (.o-promo-banner__image) */
 .insights-listing .insights-listing-card-featured .insights-listing-media {
-  aspect-ratio: 350 / 215;
+  aspect-ratio: auto;
+}
+
+.insights-listing .insights-listing-card-featured .insights-listing-media img {
+  height: auto;
 }
 
 .insights-listing .insights-listing-card-featured .insights-listing-meta {
@@ -342,6 +354,9 @@ main .insights-listing a.insights-listing-button:focus-visible {
 .insights-listing .insights-listing-card-featured .insights-listing-title {
   font-size: 20px;
   line-height: 30px;
+
+  /* Baskervville runs ~3% wider than Baskerville: keeps the source line breaks */
+  letter-spacing: -0.4px;
 }
 
 .insights-listing .insights-listing-title-link,
@@ -378,7 +393,7 @@ main .insights-listing a.insights-listing-title-link:hover {
 /* ---------- pagination + totals (.o-insights__wrap) ---------- */
 
 .insights-listing .insights-listing-nav {
-  margin: 60px 0 0;
+  margin: 40px 0 0;
   text-align: center;
 }
 
@@ -387,7 +402,6 @@ main .insights-listing a.insights-listing-title-link:hover {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 10px 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -453,6 +467,10 @@ main .insights-listing a.insights-listing-title-link:hover {
   text-decoration: none;
 }
 
+.insights-listing li.insights-listing-ellipsis {
+  padding-bottom: 8px;
+}
+
 .insights-listing .insights-listing-current > span,
 .insights-listing .insights-listing-page > a:hover,
 .insights-listing .insights-listing-page > a:focus-visible {
@@ -510,6 +528,10 @@ main .insights-listing a.insights-listing-title-link:hover {
 /* ---------- 900px: desktop cards (three columns, hover reveal) ---------- */
 
 @media (width >= 900px) {
+  main > .section.insights-listing-container {
+    padding-bottom: var(--section-padding);
+  }
+
   .insights-listing .insights-listing-filter {
     margin-bottom: 80px;
   }
@@ -540,6 +562,9 @@ main .insights-listing a.insights-listing-title-link:hover {
   .insights-listing .insights-listing-title {
     font-size: 18px;
     line-height: 24px;
+
+    /* Baskervville runs ~3.5% wider than Baskerville: keeps the source line breaks */
+    letter-spacing: -0.37px;
   }
 
   /* footer (Read more + reading time) is tucked below the card and slides in on hover */
@@ -567,12 +592,10 @@ main .insights-listing a.insights-listing-title-link:hover {
   .insights-listing .insights-listing-card-featured .insights-listing-media {
     flex: 0 0 48.75%;
     max-width: 585px;
-    aspect-ratio: auto;
   }
 
   .insights-listing .insights-listing-card-featured .insights-listing-media img {
-    position: absolute;
-    inset: 0;
+    height: 100%;
   }
 
   .insights-listing .insights-listing-card-featured .insights-listing-body {
@@ -591,7 +614,7 @@ main .insights-listing a.insights-listing-title-link:hover {
   }
 
   .insights-listing .insights-listing-card-featured .insights-listing-author {
-    margin: 0;
+    margin: auto 0 0;
   }
 
   .insights-listing .insights-listing-card-featured .insights-listing-footer {
